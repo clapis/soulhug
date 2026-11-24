@@ -1,0 +1,214 @@
+media:
+  - name: images
+    label: Images
+    input: images
+    output: /images
+    extensions: [jpg, jpeg, png, webp]
+
+content:
+  - name: pages
+    label: Pages
+    type: group
+    items:
+      - name: page-home
+        label: Home
+        type: file
+        path: index.html
+        format: yaml-frontmatter
+        fields:
+          - name: title
+            type: string
+          - name: description
+            type: text
+          - name: body
+            label: Page HTML
+            type: code
+            options:
+              language: html
+      - name: page-about
+        label: About
+        type: file
+        path: about.html
+        format: yaml-frontmatter
+        fields:
+          - name: title
+            type: string
+          - name: description
+            type: text
+          - name: body
+            label: Page HTML
+            type: code
+            options:
+              language: html
+      - name: page-workshops
+        label: Workshops
+        type: file
+        path: workshops.html
+        format: yaml-frontmatter
+        fields:
+          - name: title
+            type: string
+          - name: description
+            type: text
+          - name: body
+            label: Page HTML
+            type: code
+            options:
+              language: html
+      - name: page-yoga
+        label: Yoga
+        type: file
+        path: yoga.html
+        format: yaml-frontmatter
+        fields:
+          - name: title
+            type: string
+          - name: description
+            type: text
+          - name: body
+            label: Page HTML
+            type: code
+            options:
+              language: html
+      - name: page-nature-community
+        label: Nature & community
+        type: file
+        path: nature-community.html
+        format: yaml-frontmatter
+        fields:
+          - name: title
+            type: string
+          - name: description
+            type: text
+          - name: body
+            label: Page HTML
+            type: code
+            options:
+              language: html
+      - name: page-inspiration
+        label: Inspiration
+        type: file
+        path: inspiration.html
+        format: yaml-frontmatter
+        fields:
+          - name: title
+            type: string
+          - name: description
+            type: text
+          - name: body
+            label: Page HTML
+            type: code
+            options:
+              language: html
+      - name: page-terms-privacy
+        label: Terms & privacy
+        type: file
+        path: terms-privacy.html
+        format: yaml-frontmatter
+        fields:
+          - name: title
+            type: string
+          - name: description
+            type: text
+          - name: body
+            label: Page HTML
+            type: code
+            options:
+              language: html
+
+  - name: events
+    label: Agenda events
+    type: file
+    path: content/events.json
+    format: json
+    list: true
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: subtitle
+        type: string
+      - name: description
+        type: text
+      - name: date
+        type: date
+        description: Leave empty for events without a confirmed date. Past/upcoming is calculated automatically.
+      - name: time
+        type: string
+      - name: location
+        type: string
+      - name: bookingUrl
+        type: string
+      - name: image
+        type: string
+        description: Exact filename in images/
+      - name: button
+        type: string
+    view:
+      primary: title
+      fields: [title, subtitle, date, location]
+      sort: [date, title]
+
+  - name: testimonials
+    label: Testimonials
+    type: file
+    path: content/testimonials.json
+    format: json
+    list: true
+    fields:
+      - name: quote
+        type: text
+        required: true
+      - name: name
+        type: string
+        required: true
+      - name: activity
+        type: string
+      - name: date
+        type: string
+
+  - name: faqs
+    label: FAQs
+    type: file
+    path: content/faqs.json
+    format: json
+    list: true
+    fields:
+      - name: question
+        type: string
+        required: true
+      - name: answer
+        type: text
+        required: true
+
+  - name: gallery
+    label: Inspiration gallery
+    type: file
+    path: content/gallery.json
+    format: json
+    list: true
+    fields:
+      - name: image
+        type: image
+        required: true
+        options:
+          media: images
+
+  - name: siteImages
+    label: Website images
+    type: file
+    path: content/site-images.json
+    format: json
+    list: true
+    fields:
+      - name: key
+        type: string
+        required: true
+        description: Keep this key unchanged; it connects the image to its place on the website.
+      - name: image
+        type: image
+        required: true
+        options:
+          media: images
+    view:
+      primary: key
