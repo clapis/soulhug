@@ -1,0 +1,17 @@
+content:
+  - name: agenda
+    label: Agenda
+    type: file
+    path: agenda.json
+    list: true
+    fields:
+      - name: title
+        type: string
+      - name: date
+        type: string
+      - name: image
+        type: image
+      - name: link
+        type: string
+      - name: linkText
+        type: string
