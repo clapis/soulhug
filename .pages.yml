@@ -1,15 +1,211 @@
+media:
+  - name: images
+    label: Site images
+    input: assets/images
+    output: /assets/images
+  - name: v2-images
+    label: V2 images
+    input: v2/assets
+    output: /v2/assets
+    categories: [image]
+
+components:
+  title:
+    type: string
+    label: Title
+  description:
+    type: text
+    label: Search description
+  image:
+    type: image
+    label: Social sharing image
+    options:
+      media: images
+  nav:
+    type: string
+    label: Navigation key
+  css:
+    type: string
+    label: Stylesheet name
+    description: Filename in this page's assets folder, without .css.
+  js:
+    type: string
+    label: Script name
+    description: Filename in this page's assets folder, without .js.
+  body:
+    type: code
+    label: Page HTML
+    description: Edit the HTML source, preserving its tags, classes, IDs and links.
+    options:
+      format: html
+
 content:
   - name: agenda
     label: Agenda
     type: file
     path: agenda.json
     list: true
+    operations: false
     fields:
       - name: title
         type: string
+        label: Event title
       - name: date
         type: string
+        label: Date or recurrence
+        description: Use YYYY-MM-DD for dated events, or text such as weekly.
+      - name: image
+        type: image
+        label: Event image
+        options:
+          media: images
       - name: link
         type: string
+        label: Event link
+        description: An external URL or a site-relative path such as yoga-classes.html.
       - name: linkText
         type: string
+        label: Link text
+        description: Optional custom link text used by the V2 site.
+
+  - name: pages
+    label: Site pages
+    type: group
+    items:
+      - name: home
+        label: Home
+        type: file
+        path: index.html
+        operations: false
+        fields:
+          - {name: title, component: title}
+          - {name: description, component: description}
+          - {name: image, component: image}
+          - {name: css, component: css}
+          - {name: js, component: js}
+          - {name: body, component: body}
+      - name: workshops
+        label: Workshops
+        type: file
+        path: workshops.html
+        operations: false
+        fields:
+          - {name: title, component: title}
+          - {name: image, component: image}
+          - {name: nav, component: nav}
+          - {name: css, component: css}
+          - {name: body, component: body}
+      - name: yoga-classes
+        label: Yoga classes
+        type: file
+        path: yoga-classes.html
+        operations: false
+        fields:
+          - {name: title, component: title}
+          - {name: image, component: image}
+          - {name: nav, component: nav}
+          - {name: css, component: css}
+          - {name: body, component: body}
+      - name: inspiration
+        label: Inspiration
+        type: file
+        path: inspiration.html
+        operations: false
+        fields:
+          - {name: title, component: title}
+          - {name: image, component: image}
+          - {name: nav, component: nav}
+          - {name: css, component: css}
+          - {name: js, component: js}
+          - {name: body, component: body}
+      - name: terms-and-privacy-policy
+        label: Terms and privacy policy
+        type: file
+        path: terms-and-privacy-policy.html
+        operations: false
+        fields:
+          - {name: title, component: title}
+          - {name: description, component: description}
+          - {name: css, component: css}
+          - {name: body, component: body}
+
+  - name: v2-pages
+    label: V2 pages
+    type: group
+    items:
+      - name: v2-home
+        label: Home
+        type: file
+        path: v2/index.html
+        operations: false
+        fields:
+          - {name: title, component: title}
+          - {name: description, component: description}
+          - {name: image, component: image}
+          - {name: nav, component: nav}
+          - {name: css, component: css}
+          - {name: js, component: js}
+          - {name: body, component: body}
+      - name: v2-about
+        label: About
+        type: file
+        path: v2/about.html
+        operations: false
+        fields:
+          - {name: title, component: title}
+          - {name: description, component: description}
+          - {name: image, component: image}
+          - {name: nav, component: nav}
+          - {name: css, component: css}
+          - {name: body, component: body}
+      - name: v2-workshops
+        label: Workshops
+        type: file
+        path: v2/workshops.html
+        operations: false
+        fields:
+          - {name: title, component: title}
+          - {name: description, component: description}
+          - {name: image, component: image}
+          - {name: nav, component: nav}
+          - {name: css, component: css}
+          - {name: body, component: body}
+      - name: v2-yoga-classes
+        label: Yoga classes
+        type: file
+        path: v2/yoga-classes.html
+        operations: false
+        fields:
+          - {name: title, component: title}
+          - {name: description, component: description}
+          - {name: image, component: image}
+          - {name: nav, component: nav}
+          - {name: css, component: css}
+          - {name: body, component: body}
+      - name: v2-inspiration
+        label: Inspiration
+        type: file
+        path: v2/inspiration.html
+        operations: false
+        fields:
+          - {name: title, component: title}
+          - {name: description, component: description}
+          - {name: image, component: image}
+          - {name: nav, component: nav}
+          - {name: css, component: css}
+          - {name: js, component: js}
+          - {name: body, component: body}
+      - name: v2-terms-and-privacy-policy
+        label: Terms and privacy policy
+        type: file
+        path: v2/terms-and-privacy-policy.html
+        operations: false
+        fields:
+          - {name: title, component: title}
+          - {name: description, component: description}
+          - {name: css, component: css}
+          - {name: body, component: body}
+
+settings:
+  content:
+    merge: true
