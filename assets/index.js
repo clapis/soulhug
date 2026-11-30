@@ -60,16 +60,3 @@ toggle.addEventListener("click", ev => {
   archive.hidden = !archive.hidden;
   toggle.textContent = archive.hidden ? "See past events" : "Hide past events";
 });
-
-// Forms (no backend: hand off to the visitor's mail client)
-document.getElementById("contact-form").addEventListener("submit", ev => {
-  ev.preventDefault();
-  const v = id => document.getElementById(id).value.trim();
-  const body = `${v("message")}\n\n${v("name")}\n${v("email")}${v("phone") ? "\n" + v("phone") : ""}`;
-  location.href = `mailto:hello@soulhug.nl?subject=${encodeURIComponent("Message from " + v("name"))}&body=${encodeURIComponent(body)}`;
-});
-document.getElementById("newsletter-form").addEventListener("submit", ev => {
-  ev.preventDefault();
-  const email = document.getElementById("newsletter-email").value.trim();
-  location.href = `mailto:hello@soulhug.nl?subject=${encodeURIComponent("Newsletter signup")}&body=${encodeURIComponent("Please add me to the newsletter: " + email)}`;
-});
