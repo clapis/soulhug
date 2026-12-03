@@ -1,0 +1,13 @@
+<header class="site-header">
+  <div class="nav-wrap">
+    <a class="brand" href="{{ base }}" aria-label="Soul Hug home"><img src="{{ base }}images/logo.webp" data-site-image="brand-logo" alt="Soul Hug"></a>
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="{{ base }}workshops.html"{% if page.name == "workshops.html" %} aria-current="page"{% endif %}>Workshops</a>
+      <a href="{{ base }}yoga.html"{% if page.name == "yoga.html" %} aria-current="page"{% endif %}>Yoga</a>
+      <a href="{{ base }}nature-community.html"{% if page.name == "nature-community.html" %} aria-current="page"{% endif %}>Nature &amp; Community</a>
+      <a href="{{ base }}about.html"{% if page.name == "about.html" %} aria-current="page"{% endif %}>About</a>
+      <a class="agenda-link" href="{{ base }}#agenda">Upcoming sessions</a>
+    </nav>
+  </div>
+</header>

@@ -12,3 +12,7 @@ defaults:
       path: "v2"
     values:
       layout: v2
+  - scope:
+      path: "v3"
+    values:
+      layout: v3

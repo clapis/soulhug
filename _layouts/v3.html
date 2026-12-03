@@ -1,0 +1,25 @@
+{%- assign base = page.base | default: './' -%}
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="theme-color" content="#f8f5f0">
+    <link rel="icon" href="{{ base }}images/favicon.ico" sizes="any">
+    <link rel="stylesheet" href="{{ base }}styles.css">
+    <title>{{ page.title }}</title>
+    {%- if page.description %}
+    <meta name="description" content="{{ page.description | escape }}">
+    {%- endif %}
+</head>
+
+<body>
+    {% include v3/header.html %}
+    {{ content }}
+    {% include v3/footer.html %}
+    <script src="{{ base }}app.js"></script>
+</body>
+
+</html>
