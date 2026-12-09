@@ -17,8 +17,10 @@ content:
         format: yaml-frontmatter
         fields:
           - name: title
+            label: Title
             type: string
           - name: description
+            label: Description
             type: text
           - name: images
             label: Images
@@ -66,8 +68,10 @@ content:
         format: yaml-frontmatter
         fields:
           - name: title
+            label: Title
             type: string
           - name: description
+            label: Description
             type: text
           - name: images
             label: Images
@@ -90,8 +94,10 @@ content:
         format: yaml-frontmatter
         fields:
           - name: title
+            label: Title
             type: string
           - name: description
+            label: Description
             type: text
           - name: images
             label: Images
@@ -140,8 +146,10 @@ content:
         format: yaml-frontmatter
         fields:
           - name: title
+            label: Title
             type: string
           - name: description
+            label: Description
             type: text
           - name: images
             label: Images
@@ -218,8 +226,10 @@ content:
         format: yaml-frontmatter
         fields:
           - name: title
+            label: Title
             type: string
           - name: description
+            label: Description
             type: text
           - name: images
             label: Images
@@ -252,8 +262,10 @@ content:
         format: yaml-frontmatter
         fields:
           - name: title
+            label: Title
             type: string
           - name: description
+            label: Description
             type: text
           - name: images
             label: Images
@@ -277,8 +289,10 @@ content:
         format: yaml-frontmatter
         fields:
           - name: title
+            label: Title
             type: string
           - name: description
+            label: Description
             type: text
           - name: body
             label: Page HTML
@@ -294,25 +308,34 @@ content:
     list: true
     fields:
       - name: title
+        label: Title
         type: string
         required: true
       - name: subtitle
+        label: Subtitle
         type: string
       - name: description
+        label: Description
         type: text
       - name: date
+        label: Date
         type: date
         description: Leave empty for events without a confirmed date. Past/upcoming is calculated automatically.
       - name: time
+        label: Time
         type: string
       - name: location
+        label: Location
         type: string
       - name: bookingUrl
+        label: Booking URL
         type: string
       - name: image
+        label: Image
         type: string
         description: Exact filename in images/
       - name: button
+        label: Button text
         type: string
     view:
       primary: title
@@ -327,14 +350,18 @@ content:
     list: true
     fields:
       - name: quote
+        label: Quote
         type: text
         required: true
       - name: name
+        label: Name
         type: string
         required: true
       - name: activity
+        label: Activity
         type: string
       - name: date
+        label: Date
         type: string
 
   - name: faqs
@@ -345,9 +372,11 @@ content:
     list: true
     fields:
       - name: question
+        label: Question
         type: string
         required: true
       - name: answer
+        label: Answer
         type: text
         required: true
 
