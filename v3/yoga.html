@@ -3,6 +3,47 @@ title: "Yoga — Soul Hug"
 description: "Weekly mindful yoga classes in Utrecht. Arrive as you are and move at your own pace."
 images:
   hero: /v3/images/yoga/yoga-01.webp
+classes:
+  - name: Hatha Yoga
+    tagline: Move with awareness
+    description: Mindful postures and breath, balancing movement with stillness. Build strength, stability and body awareness at your own pace.
+    sessions:
+      - day: Every Sunday
+        time: "10:00"
+        studio: YogaPoint Oudergracht
+        map_url: https://maps.app.goo.gl/NdMjH32seEFiXHaAA
+  - name: Hatha & Meditation
+    tagline: Find your quiet centre
+    description: A slower practice combining mindful movement and moments of stillness, inviting you to settle into quiet awareness.
+    sessions:
+      - day: Every Monday
+        time: "20:30"
+        studio: Yoga Moves FLY
+        map_url: https://maps.app.goo.gl/EX8NjwjnWLcFi4AK8
+      - day: Every Tuesday
+        time: "20:00"
+        studio: Yoga Moves HOT Central
+        map_url: https://maps.app.goo.gl/TGwHyv9MaGAuhcAu9
+  - name: Yin Yoga
+    tagline: Soften into stillness
+    description: Longer, supported holds and space to slow down. Release tension and soften into stillness.
+    sessions:
+      - day: Every Wednesday
+        time: "20:30"
+        studio: YogaPoint Oudergracht
+        map_url: https://maps.app.goo.gl/NdMjH32seEFiXHaAA
+      - day: Every other Sunday
+        time: "19:30"
+        studio: YogaPoint Oudergracht
+        map_url: https://maps.app.goo.gl/NdMjH32seEFiXHaAA
+  - name: Somatics & Nidra
+    tagline: Release, restore, reconnect
+    description: A deeply restorative blend of subtle movements and guided relaxation. Explore gentle ways to release tension, reconnect with bodily sensations and rediscover a sense of ease.
+    sessions:
+      - day: Occasionally on Friday
+        time: "10:45"
+        studio: Yoga Moves HOT
+        map_url: https://maps.app.goo.gl/o4j4oxJq4Fwz7ZXB7
 ---
     <main>
         <section class="page-hero split-hero wrap">
@@ -23,41 +64,33 @@ images:
                 <h2>Find a class that feels right</h2>
             </div>
             <div class="schedule-list">
+                {%- for yoga_class in page.classes %}
                 <article class="schedule-item">
-                    <h3>Hatha Yoga</h3>
-                    <p class="eyebrow">Move with awareness</p>
-                    <p>Every Sunday · 10:00 · <a href="https://maps.app.goo.gl/NdMjH32seEFiXHaAA" target="_blank"
-                            rel="noopener">YogaPoint Oudergracht ↗</a></p>
-                    <p>Mindful postures and breath, balancing movement with stillness. Build strength, stability and
-                        body awareness at your own pace.</p>
+                    <h3>{{ yoga_class.name | escape }}</h3>
+                    {%- if yoga_class.tagline %}
+                    <p class="eyebrow">{{ yoga_class.tagline | escape }}</p>
+                    {%- endif %}
+                    {%- if yoga_class.sessions.size > 0 %}
+                    <p>
+                        {%- for session in yoga_class.sessions -%}
+                        {%- comment -%} Unquoted times like 10:00 are parsed by YAML as seconds (36000); convert back to HH:MM {%- endcomment -%}
+                        {%- assign time = session.time | append: "" -%}
+                        {%- if time != "" -%}{%- unless time contains ":" -%}
+                        {%- assign hours = session.time | divided_by: 3600 | prepend: "0" | slice: -2, 2 -%}
+                        {%- assign minutes = session.time | modulo: 3600 | divided_by: 60 | prepend: "0" | slice: -2, 2 -%}
+                        {%- assign time = hours | append: ":" | append: minutes -%}
+                        {%- endunless -%}{%- endif -%}
+                        {{ session.day | escape }}{% if time != "" %} · {{ time | escape }}{% endif %}
+                        {%- if session.studio %} · {% if session.map_url %}<a href="{{ session.map_url | escape }}" target="_blank" rel="noopener">{{ session.studio | escape }} ↗</a>{% else %}{{ session.studio | escape }}{% endif %}{% endif %}
+                        {%- unless forloop.last %}<br>{% endunless -%}
+                        {%- endfor -%}
+                    </p>
+                    {%- endif %}
+                    {%- if yoga_class.description %}
+                    <p>{{ yoga_class.description | escape }}</p>
+                    {%- endif %}
                 </article>
-                <article class="schedule-item">
-                    <h3>Hatha &amp; Meditation</h3>
-                    <p class="eyebrow">Find your quiet centre</p>
-                    <p>Every Monday · 20:30 · <a href="https://maps.app.goo.gl/EX8NjwjnWLcFi4AK8" target="_blank"
-                            rel="noopener">Yoga Moves FLY ↗</a><br>Every Tuesday · 20:00 · <a
-                            href="https://maps.app.goo.gl/TGwHyv9MaGAuhcAu9" target="_blank" rel="noopener">Yoga Moves
-                            HOT Central ↗</a></p>
-                    <p>A slower practice combining mindful movement and moments of stillness, inviting you to settle
-                        into quiet awareness.</p>
-                </article>
-                <article class="schedule-item">
-                    <h3>Yin Yoga</h3>
-                    <p class="eyebrow">Soften into stillness</p>
-                    <p>Every Wednesday · 20:30 · <a href="https://maps.app.goo.gl/NdMjH32seEFiXHaAA" target="_blank"
-                            rel="noopener">YogaPoint Oudergracht ↗</a><br>Every other Sunday · 19:30 · <a
-                            href="https://maps.app.goo.gl/NdMjH32seEFiXHaAA" target="_blank" rel="noopener">YogaPoint
-                            Oudergracht ↗</a></p>
-                    <p>Longer, supported holds and space to slow down. Release tension and soften into stillness.</p>
-                </article>
-                <article class="schedule-item">
-                    <h3>Somatics &amp; Nidra</h3>
-                    <p class="eyebrow">Release, restore, reconnect</p>
-                    <p>Occasionally on Friday · 10:45 · <a href="https://maps.app.goo.gl/o4j4oxJq4Fwz7ZXB7"
-                            target="_blank" rel="noopener">Yoga Moves HOT ↗</a></p>
-                    <p>A deeply restorative blend of subtle movements and guided relaxation. Explore gentle ways to
-                        release tension, reconnect with bodily sensations and rediscover a sense of ease.</p>
-                </article>
+                {%- endfor %}
             </div>
             <p class="small-note">Please confirm class times and availability with each studio before attending.
                 Bookings are made directly through the studios.</p>
