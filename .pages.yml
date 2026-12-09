@@ -162,7 +162,6 @@ content:
                   media: images
           - name: classes
             label: Weekly classes
-            description: Shown in the "Weekly schedule" section, in this order. Drag to reorder, use + to add a class or the bin icon to remove one.
             type: object
             list:
               collapsible:
