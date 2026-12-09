@@ -220,23 +220,17 @@ function createLightbox() {
   return box;
 }
 
-async function renderGallery() {
+function setupGallery() {
   const el = $('#gallery');
   if (!el) return;
 
-  const items = await loadJSON('gallery.json');
-  el.innerHTML = items
-    .map(
-      (item, i) => `<figure class="gallery-item"><img src="${asset(item.image)}" alt="Soul Hug creative moment ${i + 1}" loading="lazy"></figure>`
-    )
-    .join('');
-
+  const images = [...el.querySelectorAll('img')];
   const box = createLightbox();
   let index = 0;
 
   const show = i => {
-    index = (i + items.length) % items.length;
-    $('img', box).src = asset(items[index].image);
+    index = (i + images.length) % images.length;
+    $('img', box).src = images[index].currentSrc || images[index].src;
     box.classList.add('open');
     document.body.classList.add('no-scroll');
   };
@@ -247,7 +241,7 @@ async function renderGallery() {
 
   el.addEventListener('click', e => {
     const img = e.target.closest('img');
-    if (img) show([...el.querySelectorAll('img')].indexOf(img));
+    if (img) show(images.indexOf(img));
   });
   $('.lightbox-close', box).onclick = close;
   $('.lightbox-prev', box).onclick = () => show(index - 1);
@@ -351,6 +345,6 @@ setupMobileMenu();
 renderEvents();
 renderTestimonials();
 renderFaqs();
-renderGallery();
+setupGallery();
 setupForms();
 legacy();

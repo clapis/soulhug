@@ -1,6 +1,57 @@
 ---
 title: "A glimpse into Soul Hug — Inspiration"
 description: "A collection of creative explorations, shared moments and time in nature."
+images:
+  gallery:
+    - /v3/images/gallery/gallery-01.webp
+    - /v3/images/workshops/workshops-01.webp
+    - /v3/images/gallery/gallery-02.webp
+    - /v3/images/workshops/workshops-03.webp
+    - /v3/images/gallery/gallery-03.webp
+    - /v3/images/workshops/workshops-04.webp
+    - /v3/images/gallery/gallery-04.webp
+    - /v3/images/workshops/workshops-02.webp
+    - /v3/images/gallery/gallery-05.webp
+    - /v3/images/workshops/workshops-05.webp
+    - /v3/images/gallery/gallery-06.webp
+    - /v3/images/workshops/workshops-06.webp
+    - /v3/images/workshops/workshops-07.webp
+    - /v3/images/workshops/workshops-08.webp
+    - /v3/images/workshops/workshops-09.webp
+    - /v3/images/workshops/workshops-10.webp
+    - /v3/images/workshops/workshops-11.webp
+    - /v3/images/workshops/workshops-12.webp
+    - /v3/images/workshops/workshops-13.webp
+    - /v3/images/workshops/workshops-14.webp
+    - /v3/images/workshops/workshops-15.webp
+    - /v3/images/gallery/gallery-07.webp
+    - /v3/images/nature/nature-01.webp
+    - /v3/images/nature/nature-06.webp
+    - /v3/images/gallery/gallery-08.webp
+    - /v3/images/gallery/gallery-09.webp
+    - /v3/images/gallery/gallery-10.webp
+    - /v3/images/gallery/gallery-11.webp
+    - /v3/images/gallery/gallery-12.webp
+    - /v3/images/gallery/gallery-13.webp
+    - /v3/images/nature/nature-02.webp
+    - /v3/images/nature/nature-07.webp
+    - /v3/images/nature/nature-03.webp
+    - /v3/images/nature/nature-04.webp
+    - /v3/images/nature/nature-08.webp
+    - /v3/images/nature/nature-09.webp
+    - /v3/images/nature/nature-10.webp
+    - /v3/images/nature/nature-11.webp
+    - /v3/images/nature/nature-12.webp
+    - /v3/images/nature/nature-05.webp
+    - /v3/images/nature/nature-13.webp
+    - /v3/images/nature/nature-14.webp
+    - /v3/images/nature/nature-15.webp
+    - /v3/images/nature/nature-16.webp
+    - /v3/images/nature/nature-17.webp
+    - /v3/images/nature/nature-18.webp
+    - /v3/images/nature/nature-19.webp
+    - /v3/images/nature/nature-20.webp
+    - /v3/images/nature/nature-21.webp
 ---
     <main>
         <section class="page-hero wrap">
@@ -10,6 +61,10 @@ description: "A collection of creative explorations, shared moments and time in 
                 to connect, experiment, express and discover.</p>
         </section>
         <section class="section wrap">
-            <div id="gallery" class="gallery-grid"></div>
+            <div id="gallery" class="gallery-grid">
+                {%- for image in page.images.gallery %}
+                <figure class="gallery-item"><img src="{{ image }}" alt="Soul Hug creative moment {{ forloop.index }}" loading="lazy"></figure>
+                {%- endfor %}
+            </div>
         </section>
     </main>
