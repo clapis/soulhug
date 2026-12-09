@@ -73,7 +73,6 @@ classes:
                     {%- if yoga_class.sessions.size > 0 %}
                     <p>
                         {%- for session in yoga_class.sessions -%}
-                        {%- comment -%} Unquoted times like 10:00 are parsed by YAML as seconds (36000); convert back to HH:MM {%- endcomment -%}
                         {%- assign time = session.time | append: "" -%}
                         {%- if time != "" -%}{%- unless time contains ":" -%}
                         {%- assign hours = session.time | divided_by: 3600 | prepend: "0" | slice: -2, 2 -%}
