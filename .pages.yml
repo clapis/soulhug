@@ -172,7 +172,6 @@ content:
                 label: Class name
                 type: string
                 required: true
-                description: 'e.g. Yin Yoga'
               - name: tagline
                 label: Tagline
                 type: string
