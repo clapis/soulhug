@@ -183,7 +183,7 @@ content:
                 type: object
                 list:
                   collapsible:
-                    collapsed: false
+                    collapsed: true
                     summary: '{day} · {time} · {studio}'
                 fields:
                   - name: day
