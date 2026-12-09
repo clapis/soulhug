@@ -175,13 +175,11 @@ content:
               - name: tagline
                 label: Tagline
                 type: string
-                description: 'Short line under the name, e.g. Soften into stillness'
               - name: description
                 label: Description
                 type: text
               - name: sessions
                 label: When & where
-                description: One entry per weekly slot. Add several if the class runs on different days or at different studios.
                 type: object
                 list:
                   collapsible:
@@ -192,28 +190,23 @@ content:
                     label: Day
                     type: string
                     required: true
-                    description: 'e.g. Every Sunday, Every other Sunday, Occasionally on Friday'
                   - name: time
                     label: Time
                     type: string
-                    description: '24h format, e.g. 20:30'
                     pattern:
                       regex: '^(([01]\d|2[0-3]):[0-5]\d)?$'
                       message: Use the 24h format HH:MM, e.g. 09:30 or 20:30
                   - name: studio
                     label: Studio
                     type: string
-                    description: 'e.g. YogaPoint Oudergracht'
                   - name: map_url
                     label: Studio map link
                     type: string
-                    description: 'Google Maps share link (optional)'
                     pattern:
                       regex: '^(https?://.+)?$'
                       message: Must start with https://
           - name: body
             label: Page HTML
-            description: Classes are edited in "Weekly classes" above, not here.
             type: code
             options:
               language: html
