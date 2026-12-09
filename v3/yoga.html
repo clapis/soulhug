@@ -8,40 +8,34 @@ classes:
     tagline: Move with awareness
     description: Mindful postures and breath, balancing movement with stillness. Build strength, stability and body awareness at your own pace.
     sessions:
-      - day: Every Sunday
-        time: "10:00"
+      - when: Every Sunday · 10:00
         studio: YogaPoint Oudergracht
         map_url: https://maps.app.goo.gl/NdMjH32seEFiXHaAA
   - name: Hatha & Meditation
     tagline: Find your quiet centre
     description: A slower practice combining mindful movement and moments of stillness, inviting you to settle into quiet awareness.
     sessions:
-      - day: Every Monday
-        time: "20:30"
+      - when: Every Monday · 20:30
         studio: Yoga Moves FLY
         map_url: https://maps.app.goo.gl/EX8NjwjnWLcFi4AK8
-      - day: Every Tuesday
-        time: "20:00"
+      - when: Every Tuesday · 20:00
         studio: Yoga Moves HOT Central
         map_url: https://maps.app.goo.gl/TGwHyv9MaGAuhcAu9
   - name: Yin Yoga
     tagline: Soften into stillness
     description: Longer, supported holds and space to slow down. Release tension and soften into stillness.
     sessions:
-      - day: Every Wednesday
-        time: "20:30"
+      - when: Every Wednesday · 20:30
         studio: YogaPoint Oudergracht
         map_url: https://maps.app.goo.gl/NdMjH32seEFiXHaAA
-      - day: Every other Sunday
-        time: "19:30"
+      - when: Every other Sunday · 19:30
         studio: YogaPoint Oudergracht
         map_url: https://maps.app.goo.gl/NdMjH32seEFiXHaAA
   - name: Somatics & Nidra
     tagline: Release, restore, reconnect
     description: A deeply restorative blend of subtle movements and guided relaxation. Explore gentle ways to release tension, reconnect with bodily sensations and rediscover a sense of ease.
     sessions:
-      - day: Occasionally on Friday
-        time: "10:45"
+      - when: Occasionally on Friday · 10:45
         studio: Yoga Moves HOT
         map_url: https://maps.app.goo.gl/o4j4oxJq4Fwz7ZXB7
 ---
@@ -73,13 +67,7 @@ classes:
                     {%- if yoga_class.sessions.size > 0 %}
                     <p>
                         {%- for session in yoga_class.sessions -%}
-                        {%- assign time = session.time | append: "" -%}
-                        {%- if time != "" -%}{%- unless time contains ":" -%}
-                        {%- assign hours = session.time | divided_by: 3600 | prepend: "0" | slice: -2, 2 -%}
-                        {%- assign minutes = session.time | modulo: 3600 | divided_by: 60 | prepend: "0" | slice: -2, 2 -%}
-                        {%- assign time = hours | append: ":" | append: minutes -%}
-                        {%- endunless -%}{%- endif -%}
-                        {{ session.day | escape }}{% if time != "" %} · {{ time | escape }}{% endif %}
+                        {{ session.when | escape }}
                         {%- if session.studio %} · {% if session.map_url %}<a href="{{ session.map_url | escape }}" target="_blank" rel="noopener">{{ session.studio | escape }} ↗</a>{% else %}{{ session.studio | escape }}{% endif %}{% endif %}
                         {%- unless forloop.last %}<br>{% endunless -%}
                         {%- endfor -%}
