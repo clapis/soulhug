@@ -1,13 +1,16 @@
 ---
 title: "Nature & Community — Soul Hug"
 description: "Mindful walks and community gatherings in and around Utrecht."
+images:
+  hero: /v3/images/nature/nature-01.webp
+  mindful_walk: /v3/images/nature/nature-06.webp
+  community: /v3/images/nature/nature-22.webp
 ---
     <main>
         <section class="page-hero split-hero wrap">
             <p class="eyebrow">Outside, together</p>
             <h1>Nature &amp; Community</h1>
-            <div class="wide-photo"><img src="images/nature/nature-01.webp"
-                    data-site-image="nature-01-webp" alt="A peaceful green path through nature">
+            <div class="wide-photo"><img src="{{ page.images.hero }}" alt="Nature at Soul Hug">
             </div>
             <div class="narrow page-intro">
                 <p class="lead">Share a mindful moment in good company. No need to be in a particular mood, make
@@ -23,13 +26,10 @@ description: "Mindful walks and community gatherings in and around Utrecht."
                     skin, the soft ground under your feet, and enjoy the little details of each season. We explore a
                     different location each time, often co-creating the walk along the way. Simply for the pleasure of
                     being outdoors and sharing a mindful moment.</p>
-            </div><img class="walk-photo" src="images/nature/nature-06.webp" data-site-image="mindful-walk-smiley"
-                alt="People enjoying a mindful walk in nature">
+            </div><img src="{{ page.images.mindful_walk }}" alt="Mindful walk in nature" class="walk-photo">
         </section>
         <section class="section tint-pink">
-            <div class="wrap workshop-feature reverse community-feature"><img
-                    src="images/nature/nature-22.webp" data-site-image="community-workshop-smiley"
-                    alt="Hands joined together in a community gathering">
+            <div class="wrap workshop-feature reverse community-feature"><img src="{{ page.images.community }}" alt="Community gathering">
                 <div>
                     <p class="eyebrow">Meet, share, connect</p>
                     <h2>Community Events</h2>

@@ -20,6 +20,40 @@ content:
             type: string
           - name: description
             type: text
+          - name: images
+            label: Images
+            type: object
+            fields:
+              - name: hero
+                label: Hero
+                type: image
+                options:
+                  media: images
+              - name: workshops_card
+                label: Workshops card
+                type: image
+                options:
+                  media: images
+              - name: yoga_card
+                label: Yoga card
+                type: image
+                options:
+                  media: images
+              - name: nature_card
+                label: Nature & community card
+                type: image
+                options:
+                  media: images
+              - name: retreats_card
+                label: Retreats card
+                type: image
+                options:
+                  media: images
+              - name: founder
+                label: Founder photo
+                type: image
+                options:
+                  media: images
           - name: body
             label: Page HTML
             type: code
@@ -35,6 +69,15 @@ content:
             type: string
           - name: description
             type: text
+          - name: images
+            label: Images
+            type: object
+            fields:
+              - name: hero
+                label: Hero
+                type: image
+                options:
+                  media: images
           - name: body
             label: Page HTML
             type: code
@@ -50,6 +93,41 @@ content:
             type: string
           - name: description
             type: text
+          - name: images
+            label: Images
+            type: object
+            fields:
+              - name: hero
+                label: Hero
+                type: image
+                options:
+                  media: images
+              - name: collage
+                label: Intuitive collage
+                type: image
+                options:
+                  media: images
+              - name: self_exploration
+                label: Creative self-exploration
+                type: image
+                options:
+                  media: images
+              - name: yoga_art
+                label: Yoga & art
+                type: image
+                options:
+                  media: images
+              - name: philosophy
+                label: Philosophy illustration
+                type: image
+                options:
+                  media: images
+              - name: artwork_strip
+                label: Artwork strip
+                type: image
+                list: true
+                options:
+                  media: images
           - name: body
             label: Page HTML
             type: code
@@ -65,6 +143,15 @@ content:
             type: string
           - name: description
             type: text
+          - name: images
+            label: Images
+            type: object
+            fields:
+              - name: hero
+                label: Hero
+                type: image
+                options:
+                  media: images
           - name: body
             label: Page HTML
             type: code
@@ -80,6 +167,25 @@ content:
             type: string
           - name: description
             type: text
+          - name: images
+            label: Images
+            type: object
+            fields:
+              - name: hero
+                label: Hero
+                type: image
+                options:
+                  media: images
+              - name: mindful_walk
+                label: Mindful walk
+                type: image
+                options:
+                  media: images
+              - name: community
+                label: Community gathering
+                type: image
+                options:
+                  media: images
           - name: body
             label: Page HTML
             type: code
@@ -193,22 +299,3 @@ content:
         required: true
         options:
           media: images
-
-  - name: siteImages
-    label: Website images
-    type: file
-    path: v3/content/site-images.json
-    format: json
-    list: true
-    fields:
-      - name: key
-        type: string
-        required: true
-        description: Keep this key unchanged; it connects the image to its place on the website.
-      - name: image
-        type: image
-        required: true
-        options:
-          media: images
-    view:
-      primary: key

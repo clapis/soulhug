@@ -338,20 +338,6 @@ function setupForms() {
 
 /* ---------- 10. Site-wide fixes ---------- */
 
-// Optional image overrides from content/site-images.json
-async function applySiteImages() {
-  try {
-    const records = await loadJSON('site-images.json');
-    const byKey = Object.fromEntries(records.map(r => [r.key, r.image]));
-    $$('[data-site-image]').forEach(img => {
-      const src = byKey[img.dataset.siteImage];
-      if (src && img.src !== new URL(asset(src), location.href).href) img.src = asset(src);
-    });
-  } catch (err) {
-    console.warn('Optional site image overrides could not be loaded.', err);
-  }
-}
-
 // Redirect old embed anchor to the agenda section
 function legacy() {
   if (location.hash === '#codeembed-1' && path === '/') {
@@ -362,7 +348,6 @@ function legacy() {
 /* ---------- 11. Init ---------- */
 
 setupMobileMenu();
-applySiteImages();
 renderEvents();
 renderTestimonials();
 renderFaqs();
