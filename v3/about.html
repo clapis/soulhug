@@ -1,9 +1,8 @@
 ---
 title: "About Soul Hug — Valérie Rossi"
 description: "Meet Valérie Rossi and discover the story and mission behind Soul Hug."
-images:
-  hero: /v3/images/about/about-01.webp
 hero_content:
+  image: /v3/images/about/about-01.webp
   eyebrow: "The person behind Soul Hug"
   heading: "Hello, I’m Valérie."
   lead: "Soul Hug is my passion project, born from a lifelong love of movement, mindfulness and creative expression. It's an invitation to slow down, make things freely and be curious about yourself, without needing to achieve anything."
@@ -46,7 +45,7 @@ sections:
       Valérie
 ---
     <main>
-        <section class="page-hero wrap about-hero"><img src="{{ page.images.hero }}" alt="Valérie Rossi, founder of Soul Hug">
+        <section class="page-hero wrap about-hero"><img src="{{ page.hero_content.image }}" alt="Valérie Rossi, founder of Soul Hug">
             <div>
                 <p class="eyebrow">{{ page.hero_content.eyebrow | escape }}</p>
                 <h1>{{ page.hero_content.heading | escape }}</h1>

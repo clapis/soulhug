@@ -73,19 +73,15 @@ content:
           - name: description
             label: Search description
             type: text
-          - name: images
-            label: Images
-            type: object
-            fields:
-              - name: hero
-                label: Hero photo
-                type: image
-                options:
-                  media: images
           - name: hero_content
             label: Intro
             type: object
             fields:
+              - name: image
+                label: Photo
+                type: image
+                options:
+                  media: images
               - name: eyebrow
                 label: Small heading
                 type: string
