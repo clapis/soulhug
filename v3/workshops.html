@@ -1,8 +1,26 @@
 ---
 title: "Creative Workshops — Soul Hug"
 description: "Intuitive collage, creative self-exploration and yoga & art workshops in Utrecht. No experience needed."
+hero_content:
+  heading: Creative Workshops
+  eyebrow: A gentle, creative path back to yourself
+  image: /v3/images/workshops/workshops-07.webp
+  text: >-
+    Take a break from getting things right and give your soul a hug.
+
+
+    Explore colours, shapes and materials through guided creative activities in a welcoming space. From
+    playful collage to deeper explorations around a theme, each workshop offers a different way to
+    express yourself and connect with what's within.
+
+
+    Follow your curiosity, nourish your creativity and perhaps discover something you hadn't noticed
+    before.
+
+
+    Come on your own or with a friend. No experience needed, and sharing what you create is always
+    optional. Tea and healthy snacks included.
 images:
-  hero: /v3/images/workshops/workshops-07.webp
   collage: /v3/images/gallery/gallery-13.webp
   self_exploration: /v3/images/workshops/workshops-10.webp
   yoga_art: /v3/images/workshops/workshops-02.webp
@@ -17,18 +35,12 @@ images:
 ---
     <main>
         <section class="page-hero split-hero wrap">
-            <p class="eyebrow">A gentle, creative path back to yourself</p>
-            <h1>Creative Workshops</h1>
-            <div class="wide-photo"><img src="{{ page.images.hero }}" alt="Creative workshop at Soul Hug"></div>
+            <p class="eyebrow">{{ page.hero_content.eyebrow | escape }}</p>
+            <h1>{{ page.hero_content.heading | escape }}</h1>
+            <div class="wide-photo"><img src="{{ page.hero_content.image }}" alt="{{ page.hero_content.heading | escape }}"></div>
             <div class="narrow page-intro">
-                <p class="lead">Take a break from getting things right and give your soul a hug.</p>
-                <p>Explore colours, shapes and materials through guided creative activities in a welcoming space. From
-                    playful collage to deeper explorations around a theme, each workshop offers a different way to
-                    express yourself and connect with what's within.</p>
-                <p>Follow your curiosity, nourish your creativity and perhaps discover something you hadn't noticed
-                    before.</p>
-                <p>Come on your own or with a friend. No experience needed, and sharing what you create is always
-                    optional. Tea and healthy snacks included.</p><a class="button" href="index.html#agenda">Explore upcoming
+                {{ page.hero_content.text | markdownify | replace_first: "<p>", "<p class='lead'>" }}
+                <a class="button" href="index.html#agenda">Explore upcoming
                     workshops →</a>
             </div>
         </section>

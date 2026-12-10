@@ -77,15 +77,28 @@ content:
             label: Description
             type: text
             hidden: true
+          - name: hero_content
+            label: Intro
+            type: object
+            fields:
+              - name: heading
+                label: Heading
+                type: string
+              - name: eyebrow
+                label: Small heading
+                type: string
+              - name: image
+                label: Photo
+                type: image
+                options:
+                  media: images
+              - name: text
+                label: Text
+                type: rich-text
           - name: images
             label: Images
             type: object
             fields:
-              - name: hero
-                label: Hero
-                type: image
-                options:
-                  media: images
               - name: collage
                 label: Intuitive collage
                 type: image
