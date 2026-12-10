@@ -1,8 +1,14 @@
 ---
 title: "Yoga — Soul Hug"
 description: "Weekly mindful yoga classes in Utrecht. Arrive as you are and move at your own pace."
-images:
-  hero: /v3/images/yoga/yoga-01.webp
+hero_content:
+  heading: Yoga
+  eyebrow: A little movement. A little breathing room.
+  image: /v3/images/yoga/yoga-01.webp
+  text: >-
+    Nurture your body and mind in a welcoming space. My weekly classes invite you to slow
+    down, move with presence and meet yourself with gentleness. New to yoga or have a regular practice?
+    You're welcome to arrive as you are. Take things at your own pace, with curiosity and kindness.
 classes:
   - name: Hatha Yoga
     tagline: Move with awareness
@@ -43,13 +49,11 @@ classes:
 ---
     <main>
         <section class="page-hero split-hero wrap">
-            <p class="eyebrow">A little movement. A little breathing room.</p>
-            <h1>Yoga</h1>
-            <div class="wide-photo"><img src="{{ page.images.hero }}" alt="Yoga class at Soul Hug"></div>
+            <p class="eyebrow">{{ page.hero_content.eyebrow | escape }}</p>
+            <h1>{{ page.hero_content.heading | escape }}</h1>
+            <div class="wide-photo"><img src="{{ page.hero_content.image }}" alt="{{ page.hero_content.heading | escape }}"></div>
             <div class="narrow page-intro">
-                <p class="lead">Nurture your body and mind in a welcoming space. My weekly classes invite you to slow
-                    down, move with presence and meet yourself with gentleness. New to yoga or have a regular practice?
-                    You're welcome to arrive as you are. Take things at your own pace, with curiosity and kindness.</p>
+                {{ page.hero_content.text | markdownify | replace: "<p>", "<p class='lead'>" }}
                 <a class="button" href="#schedule">Explore classes →</a> <a class="under-link" href="about.html">Meet your
                     teacher</a>
             </div>

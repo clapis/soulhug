@@ -125,15 +125,24 @@ content:
           - name: description
             label: Description
             type: text
-          - name: images
-            label: Images
+          - name: hero_content
+            label: Intro
             type: object
             fields:
-              - name: hero
-                label: Hero
+              - name: heading
+                label: Heading
+                type: string
+              - name: eyebrow
+                label: Small heading
+                type: string
+              - name: image
+                label: Photo
                 type: image
                 options:
                   media: images
+              - name: text
+                label: Text
+                type: rich-text
           - name: classes
             label: Weekly classes
             type: object
@@ -174,10 +183,8 @@ content:
                       regex: '^(https?://.+)?$'
                       message: Must start with https://
           - name: body
-            label: Page HTML
             type: code
-            options:
-              language: html
+            hidden: true
       - name: page-nature-community
         label: Nature & community
         type: file
