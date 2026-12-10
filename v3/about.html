@@ -6,8 +6,10 @@ images:
 hero_content:
   eyebrow: "The person behind Soul Hug"
   heading: "Hello, I’m Valérie."
-  lead: "Soul Hug is my passion project, born from a lifelong love of movement, mindfulness and creative expression. It's an invitation to slow down, make things freely and be curious about yourself, without needing to achieve anything."
-  text: "I guide creative workshops in Utrecht, with room to explore in your own way. Some bring art and gentle yoga together. I also teach weekly yoga at local studios and guide mindful walks in nature."
+  intro: |-
+    Soul Hug is my passion project, born from a lifelong love of movement, mindfulness and creative expression. It's an invitation to slow down, make things freely and be curious about yourself, without needing to achieve anything.
+
+    I guide creative workshops in Utrecht, with room to explore in your own way. Some bring art and gentle yoga together. I also teach weekly yoga at local studios and guide mindful walks in nature.
 sections:
   - eyebrow: "Movement & mindfulness"
     heading: "Finding a gentler pace"
@@ -49,8 +51,7 @@ sections:
             <div>
                 <p class="eyebrow">{{ page.hero_content.eyebrow | escape }}</p>
                 <h1>{{ page.hero_content.heading | escape }}</h1>
-                <p class="lead">{{ page.hero_content.lead | escape }}</p>
-                <p>{{ page.hero_content.text | escape }}</p>
+                {{ page.hero_content.intro | markdownify }}
             </div>
         </section>
         <section class="section wrap prose about-sections">
