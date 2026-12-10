@@ -56,7 +56,7 @@ philosophy:
   heading: A space to explore, just as you are.
   image: /v3/images/flyer-inside.webp
   text: >-
-    Creativity isn't about talent. It's giving yourself permission to explore.
+    *Creativity isn't about talent. It's giving yourself permission to explore.*
 
 
     You don't need to be good at art or know what you're doing. You just need a little curiosity and
@@ -107,7 +107,7 @@ images:
             <div class="wrap workshop-philosophy"><img src="{{ page.philosophy.image }}" alt="{{ page.philosophy.heading | escape }}">
                 <div>
                     <h2>{{ page.philosophy.heading | escape }}</h2>
-                    {{ page.philosophy.text | markdownify | replace_first: "<p>", "<p class='serif-italic'>" }}
+                    {{ page.philosophy.text | markdownify | replace: "<p><em>", "<p class='serif-italic'><em>" }}
                     <a class="button" href="index.html#agenda">See upcoming sessions →</a>
                 </div>
             </div>
