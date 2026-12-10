@@ -1,44 +1,56 @@
 ---
 title: "Nature & Community — Soul Hug"
 description: "Mindful walks and community gatherings in and around Utrecht."
-images:
-  hero: /v3/images/nature/nature-01.webp
-  mindful_walk: /v3/images/nature/nature-06.webp
-  community: /v3/images/nature/nature-22.webp
+hero_content:
+  heading: Nature & Community
+  eyebrow: Outside, together
+  image: /v3/images/nature/nature-01.webp
+  text: >-
+    Share a mindful moment in good company. No need to be in a particular mood, make
+    conversation or be anyone. Come as you are. Your presence alone is meaningful. These gatherings are
+    free, with optional donations.
+sections:
+  - heading: Mindful Walks
+    eyebrow: Slow down outdoors
+    image: /v3/images/nature/nature-06.webp
+    style: image-right
+    background: none
+    body: >-
+      Longing for more time in nature? Join us for a gentle-paced walk in the green. Feel the air on your
+      skin, the soft ground under your feet, and enjoy the little details of each season. We explore a
+      different location each time, often co-creating the walk along the way. Simply for the pleasure of
+      being outdoors and sharing a mindful moment.
+  - heading: Community Events
+    eyebrow: Meet, share, connect
+    image: /v3/images/nature/nature-22.webp
+    style: image-left
+    background: pink
+    body: >-
+      Tea-time, expressive dance, volunteering... Our gatherings take many forms, bringing people
+      together through shared experiences, creativity and connection. A chance to meet kind-hearted
+      people and explore something new.
 ---
     <main>
         <section class="page-hero split-hero wrap">
-            <p class="eyebrow">Outside, together</p>
-            <h1>Nature &amp; Community</h1>
-            <div class="wide-photo"><img src="{{ page.images.hero }}" alt="Nature at Soul Hug">
+            <p class="eyebrow">{{ page.hero_content.eyebrow | escape }}</p>
+            <h1>{{ page.hero_content.heading | escape }}</h1>
+            <div class="wide-photo"><img src="{{ page.hero_content.image }}" alt="{{ page.hero_content.heading | escape }}">
             </div>
             <div class="narrow page-intro">
-                <p class="lead">Share a mindful moment in good company. No need to be in a particular mood, make
-                    conversation or be anyone. Come as you are. Your presence alone is meaningful. These gatherings are
-                    free, with optional donations.</p>
+                {{ page.hero_content.text | markdownify | replace: "<p>", "<p class='lead'>" }}
             </div>
         </section>
-        <section class="section wrap workshop-feature">
-            <div>
-                <p class="eyebrow">Slow down outdoors</p>
-                <h2>Mindful Walks</h2>
-                <p>Longing for more time in nature? Join us for a gentle-paced walk in the green. Feel the air on your
-                    skin, the soft ground under your feet, and enjoy the little details of each season. We explore a
-                    different location each time, often co-creating the walk along the way. Simply for the pleasure of
-                    being outdoors and sharing a mindful moment.</p>
-            </div><img src="{{ page.images.mindful_walk }}" alt="Mindful walk in nature" class="walk-photo">
-        </section>
-        <section class="section tint-pink">
-            <div class="wrap workshop-feature reverse community-feature"><img src="{{ page.images.community }}" alt="Community gathering">
+        {%- for section in page.sections %}
+        <section class="section{% if section.background and section.background != 'none' %} tint-{{ section.background }}{% endif %}">
+            <div class="wrap workshop-feature{% if section.style == 'image-left' %} image-left{% endif %}">
                 <div>
-                    <p class="eyebrow">Meet, share, connect</p>
-                    <h2>Community Events</h2>
-                    <p>Tea-time, expressive dance, volunteering... Our gatherings take many forms, bringing people
-                        together through shared experiences, creativity and connection. A chance to meet kind-hearted
-                        people and explore something new.</p>
-                </div>
+                    <p class="eyebrow">{{ section.eyebrow | escape }}</p>
+                    <h2>{{ section.heading | escape }}</h2>
+                    {{ section.body | markdownify }}
+                </div><img src="{{ section.image }}" alt="{{ section.heading | escape }}" class="walk-photo">
             </div>
         </section>
+        {%- endfor %}
         <section class="section wrap centered-copy"><a class="button" href="index.html#agenda">See upcoming sessions →</a>
         </section>
     </main>
