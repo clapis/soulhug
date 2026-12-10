@@ -94,7 +94,7 @@ sections:
             <div>
                 <p class="eyebrow">{{ page.hero_content.eyebrow | escape }}</p>
                 <h1>{{ page.hero_content.heading | escape }}</h1>
-                {{ page.hero_content.text | markdownify }}
+                <div class="about-intro">{{ page.hero_content.text | markdownify }}</div>
             </div>
         </section>
         <section class="section wrap prose about-sections">
