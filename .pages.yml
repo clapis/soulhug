@@ -19,9 +19,11 @@ content:
           - name: title
             label: Title
             type: string
+            hidden: true
           - name: description
             label: Description
             type: text
+            hidden: true
           - name: images
             label: Images
             type: object
@@ -70,9 +72,11 @@ content:
           - name: title
             label: Title
             type: string
+            hidden: true
           - name: description
             label: Description
             type: text
+            hidden: true
           - name: images
             label: Images
             type: object
@@ -122,9 +126,11 @@ content:
           - name: title
             label: Title
             type: string
+            hidden: true
           - name: description
             label: Description
             type: text
+            hidden: true
           - name: hero_content
             label: Intro
             type: object
@@ -194,9 +200,11 @@ content:
           - name: title
             label: Page title
             type: string
+            hidden: true
           - name: description
             label: Search description
             type: text
+            hidden: true
           - name: hero_content
             label: Intro
             type: object
@@ -274,9 +282,11 @@ content:
           - name: title
             label: Page title
             type: string
+            hidden: true
           - name: description
             label: Search description
             type: text
+            hidden: true
           - name: hero_content
             label: Intro
             type: object
@@ -337,9 +347,11 @@ content:
           - name: title
             label: Title
             type: string
+            hidden: true
           - name: description
             label: Description
             type: text
+            hidden: true
           - name: images
             label: Images
             type: object
@@ -364,9 +376,11 @@ content:
           - name: title
             label: Title
             type: string
+            hidden: true
           - name: description
             label: Description
             type: text
+            hidden: true
           - name: body
             label: Page HTML
             type: code
