@@ -1,22 +1,23 @@
+{%- assign n = site.data.v3.components.newsletter -%}
     <div class="newsletter-banner">
       <img src="{{ base }}images/flower.webp" alt="Soul Hug flower">
       <div>
-      <h2>Stay in the loop</h2>
-      <p>Occasional news on workshops, yoga classes and gatherings.</p>
+      <h2>{{ n.heading }}</h2>
+      <p>{{ n.intro }}</p>
       <form class="newsletter-form" data-newsletter>
-        <input type="email" name="email" required placeholder="Your email address" aria-label="Your email address" autocomplete="email">
+        <input type="email" name="email" required placeholder="{{ n.email_placeholder | escape }}" aria-label="{{ n.email_placeholder | escape }}" autocomplete="email">
         <input type="hidden" name="access_key" value="498e8bbd-1539-4034-a5c7-d5e505b3b578">
         <input type="hidden" name="subject" value="New Soul Hug newsletter signup">
         <input type="hidden" name="from_name" value="Soul Hug newsletter">
         <input type="hidden" name="source" value="Website newsletter signup">
         <input type="text" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true" class="honeypot">
-        <button class="button" type="submit">Subscribe →</button>
+        <button class="button" type="submit">{{ n.button }}</button>
       </form>
-      <p class="small-note">By subscribing you agree to the <a href="{{ base }}terms-privacy.html#privacy-policy">Privacy Policy</a>.</p>
+      <p class="small-note">{{ n.privacy_prefix }} <a href="{{ base }}terms-privacy.html#privacy-policy">{{ n.privacy_link_text }}</a>.</p>
       <p class="form-status" aria-live="polite"></p>
       </div>
-      <a class="signal-card" href="https://signal.group/#CjQKICbK-x45vq2z3OTdSX3PsnUFMxmsWYstVSX4K7LSzNm3EhD0R4f0JhLpI7M9Khn_Dxva" target="_blank" rel="noopener">
+      <a class="signal-card" href="{{ n.signal_url }}" target="_blank" rel="noopener">
         <svg class="signal-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.5 2 2 6.1 2 11.2c0 2.3.9 4.4 2.5 6L3.7 21l4.2-1.2c1.3.5 2.7.7 4.1.7 5.500 0 10-4.1 10-9.3S17.5 2 12 2z"/></svg>
-        <span><strong>Prefer Signal?</strong><small>Get occasional announcements there instead. No busy chat.</small></span>
+        <span><strong>{{ n.signal_title }}</strong><small>{{ n.signal_text }}</small></span>
       </a>
     </div>
