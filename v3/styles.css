@@ -37,7 +37,7 @@ html{scroll-padding-top:112px;scroll-behavior:smooth}section[id]{scroll-margin-t
 .about-sections article:first-child{background:#f0eee8}
 .about-sections article.tint-pink{background:#f3e8e6}
 .about-sections article p{max-width:720px}
-.about-sections .mission-card{background:#e8efea;padding:46px 50px;margin:12px 0 0;border-radius:16px 70px 16px 16px;border-left:5px solid #789f90}.about-sections .mission-card h2{font-size:32px}.about-sections .mission-card p{max-width:none}
+.about-sections .mission-card{background:#e8efea;padding:46px 50px;border-radius:16px 70px 16px 16px;border-left:5px solid #789f90}.about-sections .mission-card h2{font-size:32px}.about-sections .mission-card p{max-width:none}
 .about-sections>p:last-child{margin-top:40px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
 .gallery-grid{margin-top:0;columns:3 250px;column-gap:18px}
 .gallery-item{background:#f1ece6}
@@ -76,7 +76,7 @@ html{scroll-padding-top:112px;scroll-behavior:smooth}section[id]{scroll-margin-t
  .community-feature img{order:2}
  .self-exploration-photo{max-height:300px!important}
  .about-sections article{padding:26px 22px;margin-bottom:18px}
- .about-sections .mission-card{padding:28px 24px;margin:22px 0 0}
+ .about-sections .mission-card{padding:28px 24px}
  .about-sections>p:last-child{margin-top:34px;gap:16px}
  .gallery-grid{columns:2 130px;column-gap:10px}
  .page-hero:has(+.section #gallery){padding-bottom:8px}
