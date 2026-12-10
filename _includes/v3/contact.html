@@ -1,18 +1,19 @@
+{%- assign c = site.data.v3.components.contact -%}
     <div class="footer-connect" id="contact">
       <section class="contact-panel">
-        <h2>Let's connect</h2>
-        <p>A question before you join? About a workshop, a private session or a collaboration? I'd love to hear from you.</p>
+        <h2>{{ c.heading }}</h2>
+        <p>{{ c.intro }}</p>
         <form class="form-grid" data-web3form>
           <input type="hidden" name="access_key" value="498e8bbd-1539-4034-a5c7-d5e505b3b578">
           <input type="hidden" name="subject" value="Soul Hug website contact form">
           <input type="hidden" name="from_name" value="Soul Hug website">
           <input type="checkbox" name="botcheck" class="hidden" style="display:none">
-          <label>Your name<input name="name" autocomplete="name" required placeholder="Your name"></label>
-          <label>Your email<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
-          <label>Your message<textarea name="message" required placeholder="How can I help?"></textarea></label>
-          <button class="button" type="submit">Send message →</button>
+          <label>{{ c.name_label }}<input name="name" autocomplete="name" required placeholder="{{ c.name_placeholder | escape }}"></label>
+          <label>{{ c.email_label }}<input name="email" type="email" autocomplete="email" required placeholder="{{ c.email_placeholder | escape }}"></label>
+          <label>{{ c.message_label }}<textarea name="message" required placeholder="{{ c.message_placeholder | escape }}"></textarea></label>
+          <button class="button" type="submit">{{ c.button }}</button>
           <div class="form-status" aria-live="polite"></div>
         </form>
-        <p>Or write to <a href="mailto:hello@soulhug.nl">hello@soulhug.nl</a></p>
+        <p>{{ c.email_prefix }} <a href="mailto:{{ site.data.v3.site.contact_email }}">{{ site.data.v3.site.contact_email }}</a></p>
       </section>
     </div>

@@ -285,6 +285,57 @@ content:
             options:
               language: html
 
+  - name: components
+    label: Components
+    type: group
+    items:
+      - name: component-contact
+        label: Contact form
+        type: file
+        path: _data/v3/components/contact.yml
+        format: yaml
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+          - name: intro
+            label: Intro text
+            type: text
+          - name: name_label
+            label: Name field label
+            type: string
+          - name: name_placeholder
+            label: Name field placeholder
+            type: string
+          - name: email_label
+            label: Email field label
+            type: string
+          - name: email_placeholder
+            label: Email field placeholder
+            type: string
+          - name: message_label
+            label: Message field label
+            type: string
+          - name: message_placeholder
+            label: Message field placeholder
+            type: string
+          - name: button
+            label: Submit button text
+            type: string
+          - name: email_prefix
+            label: Text before the email address
+            type: string
+
+  - name: site
+    label: Site settings
+    type: file
+    path: _data/v3/site.yml
+    format: yaml
+    fields:
+      - name: contact_email
+        label: Contact email
+        type: string
+
   - name: events
     label: Agenda events
     type: file

@@ -1,0 +1,10 @@
+heading: "Let's connect"
+intro: "A question before you join? About a workshop, a private session or a collaboration? I'd love to hear from you."
+name_label: Your name
+name_placeholder: Your name
+email_label: Your email
+email_placeholder: you@example.com
+message_label: Your message
+message_placeholder: How can I help?
+button: Send message →
+email_prefix: Or write to
