@@ -92,7 +92,10 @@ content:
               - name: heading
                 label: Heading
                 type: string
-              - name: intro
+              - name: lead
+                label: Lead paragraph
+                type: text
+              - name: text
                 label: Text
                 type: rich-text
           - name: sections
