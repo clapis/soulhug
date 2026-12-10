@@ -380,7 +380,10 @@ content:
           - name: items
             label: Testimonials
             type: object
-            list: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{date} · {activity} · {name}'
             fields:
               - name: quote
                 label: Quote
