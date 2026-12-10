@@ -52,8 +52,25 @@ sections:
       Bring together the calming practice of gentle yoga and the freedom of creative expression. By first
       slowing down and tuning into your body and breath, you create space to listen inward and reveal your
       inner landscape through colour, shape, and imagery.
+philosophy:
+  heading: A space to explore, just as you are.
+  quote: Creativity isn't about talent. It's giving yourself permission to explore.
+  image: /v3/images/flyer-inside.webp
+  text: >-
+    You don't need to be good at art or know what you're doing. You just need a little curiosity and
+    an open heart.
+
+
+    At Soul Hug, there's no right or wrong way to create. The magic lies in the process.
+
+
+    We value gentleness and the freedom to play and create without pressure or expectations. All
+    materials are provided, and sharing or explaining your work is always optional.
+
+
+    Sometimes, making something with your hands can help you discover something you couldn't quite
+    put into words, and experience a little magic.
 images:
-  philosophy: /v3/images/flyer-inside.webp
   artwork_strip:
     - /v3/images/gallery/gallery-01.webp
     - /v3/images/gallery/gallery-02.webp
@@ -85,19 +102,12 @@ images:
         </section>
         {%- endfor %}
         <section class="section tint-sage">
-            <div class="wrap workshop-philosophy"><img src="{{ page.images.philosophy }}" alt="Exploring creativity at Soul Hug">
+            <div class="wrap workshop-philosophy"><img src="{{ page.philosophy.image }}" alt="{{ page.philosophy.heading | escape }}">
                 <div>
-                    <h2>A space to explore, just as you are.</h2>
-                    <p class="serif-italic">Creativity isn't about talent. It's giving yourself permission to explore.
-                    </p>
-                    <p>You don't need to be good at art or know what you're doing. You just need a little curiosity and
-                        an open heart.</p>
-                    <p>At Soul Hug, there's no right or wrong way to create. The magic lies in the process.</p>
-                    <p>We value gentleness and the freedom to play and create without pressure or expectations. All
-                        materials are provided, and sharing or explaining your work is always optional.</p>
-                    <p>Sometimes, making something with your hands can help you discover something you couldn't quite
-                        put into words, and experience a little magic.</p><a class="button" href="index.html#agenda">See upcoming
-                        sessions →</a>
+                    <h2>{{ page.philosophy.heading | escape }}</h2>
+                    <p class="serif-italic">{{ page.philosophy.quote | escape }}</p>
+                    {{ page.philosophy.text | markdownify }}
+                    <a class="button" href="index.html#agenda">See upcoming sessions →</a>
                 </div>
             </div>
         </section>
