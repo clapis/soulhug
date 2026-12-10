@@ -95,3 +95,24 @@ sections:
         
       Real chamsp.
 ---
+    <main>
+        <section class="page-hero wrap about-hero"><img src="{{ page.hero_content.image }}" alt="Valérie Rossi, founder of Soul Hug">
+            <div>
+                <p class="eyebrow">{{ page.hero_content.eyebrow | escape }}</p>
+                <h1>{{ page.hero_content.heading | escape }}</h1>
+                <p class="lead">{{ page.hero_content.lead | escape }}</p>
+                {{ page.hero_content.text | markdownify }}
+            </div>
+        </section>
+        <section class="section wrap prose about-sections">
+            {%- for section in page.sections %}
+            <article{% case section.style %}{% when "tinted" %} class="tint-pink padded-section"{% when "card" %} class="mission-card"{% endcase %}>
+                <p class="eyebrow">{{ section.eyebrow | escape }}</p>
+                <h2>{{ section.heading | escape }}</h2>
+                {{ section.body | markdownify }}
+            </article>
+            {%- endfor %}
+            <p><a class="button" href="index.html#agenda">Explore upcoming sessions →</a> <a class="under-link"
+                    href="index.html#contact">Send me a message</a></p>
+        </section>
+    </main>

@@ -124,6 +124,9 @@ content:
               - name: body
                 label: Text
                 type: rich-text
+          - name: body
+            type: code
+            hidden: true
       - name: page-workshops
         label: Workshops
         type: file
