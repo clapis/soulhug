@@ -1,38 +1,40 @@
-[
-  {
-    "question": "Do I need art experience?",
-    "answer": "Not at all! Bring your curiosity and I'll guide you along the way. You don’t need to know how to draw or paint, and there’s nothing to get right. It’s all about the process, not the result."
-  },
-  {
-    "question": "Do I have to share my work or feelings?",
-    "answer": "No. You can choose what you share and take part at your own pace. There's no pressure to explain your artwork or put your feelings into words. You're welcome to simply enjoy the experience in your own way, whether you prefer to share a little or simply create quietly alongside others."
-  },
-  {
-    "question": "How can I book or get in touch?",
-    "answer": "Find an upcoming session that speaks to you and follow its link to read the details and book your spot on Hipsy. Have a question or not sure which workshop is right for you? Feel free to send me a little note or email hello@soulhug.nl. I'd be happy to help!"
-  },
-  {
-    "question": "Do I need yoga experience for the Yoga & Art workshops?",
-    "answer": "Not at all. You're very welcome as a complete beginner. The yoga we practise is gentle, slow and mindful, with a focus on connecting with your breath and bodily sensations. It's about listening to your body with curiosity and kindness, rather than achieving a particular pose. All you need is an open mind and a willingness to explore."
-  },
-  {
-    "question": "What should I bring?",
-    "answer": "Wear comfortable clothes you can relax in. You might like to bring a journal and pen, and a water bottle. All essential art materials are provided. You're welcome to bring your own favourite materials too, but that's entirely optional. Check the event description for any specific requests."
-  },
-  {
-    "question": "Are these sessions therapy?",
-    "answer": "No. While creative exploration can offer a space to reconnect with yourself and express emotions, Soul Hug workshops are not a substitute for professional mental health care. If you're navigating trauma, PTSD or acute emotional distress, I encourage you to seek support from a qualified therapist alongside. You're welcome to get in touch if you'd like to discuss whether a workshop might be a good fit for you."
-  },
-  {
-    "question": "How do I book?",
-    "answer": "Find an upcoming session that speaks to you, then follow its link to read the full description and book your spot directly on Hipsy. For weekly yoga classes, bookings are made through the studio. Not sure which session to choose? Send me a little note – I'll be happy to help."
-  },
-  {
-    "question": "What if I need to cancel?",
-    "answer": "Plans change, and I understand. For most workshops, you can cancel up to 14 days before the session for a full refund. Special events may have different conditions, so please check the booking details. You can also read our full terms and conditions."
-  },
-  {
-    "question": "Can I arrange a private workshop or a gift?",
-    "answer": "Yes! I love creating special experiences. Whether you're looking for a private session, a thoughtful gift or a collaboration, get in touch and we'll explore the possibilities together. You can reach me through the contact form or at hello@soulhug.nl."
-  }
-]
+{
+  "faqs": [
+    {
+      "question": "Do I need art experience?",
+      "answer": "Not at all! Bring your curiosity and I'll guide you along the way. You don’t need to know how to draw or paint, and there’s nothing to get right. It’s all about the process, not the result."
+    },
+    {
+      "question": "Do I have to share my work or feelings?",
+      "answer": "No. You can choose what you share and take part at your own pace. There's no pressure to explain your artwork or put your feelings into words. You're welcome to simply enjoy the experience in your own way, whether you prefer to share a little or simply create quietly alongside others."
+    },
+    {
+      "question": "How can I book or get in touch?",
+      "answer": "Find an upcoming session that speaks to you and follow its link to read the details and book your spot on Hipsy. Have a question or not sure which workshop is right for you? Feel free to send me a little note or email hello@soulhug.nl. I'd be happy to help!"
+    },
+    {
+      "question": "Do I need yoga experience for the Yoga & Art workshops?",
+      "answer": "Not at all. You're very welcome as a complete beginner. The yoga we practise is gentle, slow and mindful, with a focus on connecting with your breath and bodily sensations. It's about listening to your body with curiosity and kindness, rather than achieving a particular pose. All you need is an open mind and a willingness to explore."
+    },
+    {
+      "question": "What should I bring?",
+      "answer": "Wear comfortable clothes you can relax in. You might like to bring a journal and pen, and a water bottle. All essential art materials are provided. You're welcome to bring your own favourite materials too, but that's entirely optional. Check the event description for any specific requests."
+    },
+    {
+      "question": "Are these sessions therapy?",
+      "answer": "No. While creative exploration can offer a space to reconnect with yourself and express emotions, Soul Hug workshops are not a substitute for professional mental health care. If you're navigating trauma, PTSD or acute emotional distress, I encourage you to seek support from a qualified therapist alongside. You're welcome to get in touch if you'd like to discuss whether a workshop might be a good fit for you."
+    },
+    {
+      "question": "How do I book?",
+      "answer": "Find an upcoming session that speaks to you, then follow its link to read the full description and book your spot directly on Hipsy. For weekly yoga classes, bookings are made through the studio. Not sure which session to choose? Send me a little note – I'll be happy to help."
+    },
+    {
+      "question": "What if I need to cancel?",
+      "answer": "Plans change, and I understand. For most workshops, you can cancel up to 14 days before the session for a full refund. Special events may have different conditions, so please check the booking details. You can also read our full terms and conditions."
+    },
+    {
+      "question": "Can I arrange a private workshop or a gift?",
+      "answer": "Yes! I love creating special experiences. Whether you're looking for a private session, a thoughtful gift or a collaboration, get in touch and we'll explore the possibilities together. You can reach me through the contact form or at hello@soulhug.nl."
+    }
+  ]
+}

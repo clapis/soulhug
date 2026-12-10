@@ -178,7 +178,7 @@ async function renderFaqs() {
   const all = $('#all-faqs');
   if (!home && !all) return;
 
-  const data = await loadJSON('faqs.json');
+  const { faqs: data } = await loadJSON('faqs.json');
   const html = items =>
     items
       .map(f => `<details class="faq-item"><summary>${f.question}</summary><p>${f.answer}</p></details>`)
