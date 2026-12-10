@@ -33,7 +33,9 @@ classes:
         map_url: https://maps.app.goo.gl/NdMjH32seEFiXHaAA
   - name: Somatics & Nidra
     tagline: Release, restore, reconnect
-    description: A deeply restorative blend of subtle movements and guided relaxation. Explore gentle ways to release tension, reconnect with bodily sensations and rediscover a sense of ease.
+    description: |-
+      A deeply restorative blend of subtle movements and guided relaxation.
+      Explore gentle ways to release tension, reconnect with bodily sensations and rediscover a sense of ease.
     sessions:
       - when: Occasionally on Friday · 10:45
         studio: Yoga Moves HOT
@@ -74,7 +76,7 @@ classes:
                     </p>
                     {%- endif %}
                     {%- if yoga_class.description %}
-                    <p>{{ yoga_class.description | escape }}</p>
+                    <p>{{ yoga_class.description | escape | newline_to_br }}</p>
                     {%- endif %}
                 </article>
                 {%- endfor %}
