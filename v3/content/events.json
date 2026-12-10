@@ -1,6 +1,15 @@
 {
   "events": [
     {
+      "title": "Yoga Classes",
+      "subtitle": "Weekly",
+      "description": "Move with awareness, breathe and meet yourself with gentleness. Fixed weekly schedule in Utrecht.",
+      "location": "Utrecht",
+      "bookingUrl": "yoga.html",
+      "image": "yoga/yoga-01.webp",
+      "button": "Explore classes"
+    },
+    {
       "title": "Let Yourself Play",
       "subtitle": "Intuitive Collage Workshop",
       "description": "A playful, grounding creative afternoon to unwind, get curious and reconnect with yourself.",
@@ -43,17 +52,6 @@
       "bookingUrl": "https://hipsy.nl/event/265532-free-mindful-walk-in-nature",
       "image": "https://cdn.hipsy.nl/images/events/-388a2ca2-6567-4da0-baec-154899f26677.jpg",
       "button": "Book on Hipsy"
-    },
-    {
-      "title": "Yoga Classes",
-      "subtitle": "Weekly",
-      "description": "Move with awareness, breathe and meet yourself with gentleness. Fixed weekly schedule in Utrecht.",
-      "date": "",
-      "time": "",
-      "location": "Utrecht",
-      "bookingUrl": "yoga.html",
-      "image": "yoga/yoga-01.webp",
-      "button": "Explore classes"
     },
     {
       "title": "Find Balance between Giving & Receiving",
