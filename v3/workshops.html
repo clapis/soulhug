@@ -72,8 +72,11 @@ philosophy:
 
     Sometimes, making something with your hands can help you discover something you couldn't quite
     put into words, and experience a little magic.
-images:
-  artwork_strip:
+inspiration:
+  heading: A glimpse into intuitive artworks
+  eyebrow: A little inspiration
+  text: Yours doesn't need to look like any of them.
+  images:
     - /v3/images/gallery/gallery-01.webp
     - /v3/images/gallery/gallery-02.webp
     - /v3/images/gallery/gallery-03.webp
@@ -114,12 +117,12 @@ images:
         </section>
         <section class="section wrap">
             <div class="center-heading">
-                <p class="eyebrow">A little inspiration</p>
-                <h2>A glimpse into intuitive artworks</h2>
-                <p>Yours doesn't need to look like any of them.</p>
+                <p class="eyebrow">{{ page.inspiration.eyebrow | escape }}</p>
+                <h2>{{ page.inspiration.heading | escape }}</h2>
+                {{ page.inspiration.text | markdownify }}
             </div>
             <div class="artwork-strip">
-                {%- for artwork in page.images.artwork_strip %}
+                {%- for artwork in page.inspiration.images %}
                 <img src="{{ artwork }}" alt="Intuitive artwork" loading="lazy">
                 {%- endfor %}
             </div>
