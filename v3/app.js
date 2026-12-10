@@ -121,7 +121,7 @@ async function renderEvents() {
   const el = $('#events-list');
   if (!el) return;
 
-  const data = await loadJSON('events.json');
+  const { events: data } = await loadJSON('events.json');
   let tab = 'upcoming';
 
   const render = () => {

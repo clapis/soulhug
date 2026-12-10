@@ -411,46 +411,47 @@ content:
         type: string
 
   - name: events
-    label: Agenda events
+    label: Agenda
     type: file
     path: v3/content/events.json
     format: json
-    list: true
     fields:
-      - name: title
-        label: Title
-        type: string
-        required: true
-      - name: subtitle
-        label: Subtitle
-        type: string
-      - name: description
-        label: Description
-        type: text
-      - name: date
-        label: Date
-        type: date
-        description: Leave empty for events without a confirmed date. Past/upcoming is calculated automatically.
-      - name: time
-        label: Time
-        type: string
-      - name: location
-        label: Location
-        type: string
-      - name: bookingUrl
-        label: Booking URL
-        type: string
-      - name: image
-        label: Image
-        type: string
-        description: Exact filename in images/
-      - name: button
-        label: Button text
-        type: string
-    view:
-      primary: title
-      fields: [title, subtitle, date, location]
-      sort: [date, title]
+      - name: events
+        label: Events
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{date} · {title}'
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: subtitle
+            label: Subtitle
+            type: string
+          - name: description
+            label: Description
+            type: text
+          - name: date
+            label: Date
+            type: date
+          - name: time
+            label: Time
+            type: string
+          - name: location
+            label: Location
+            type: string
+          - name: bookingUrl
+            label: Booking URL
+            type: string
+          - name: image
+            label: Image
+            type: string
+          - name: button
+            label: Button text
+            type: string
 
   - name: faqs
     label: FAQs
