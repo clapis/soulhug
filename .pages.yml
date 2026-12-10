@@ -95,25 +95,57 @@ content:
               - name: text
                 label: Text
                 type: rich-text
+          - name: sections
+            label: Sections
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{heading}'
+            fields:
+              - name: heading
+                label: Heading
+                type: string
+                required: true
+              - name: eyebrow
+                label: Small heading
+                type: string
+              - name: image
+                label: Photo
+                type: image
+                options:
+                  media: images
+              - name: style
+                label: Style
+                type: select
+                default: image-right
+                options:
+                  values:
+                    - value: image-right
+                      label: Photo on the right
+                    - value: image-left
+                      label: Photo on the left
+              - name: background
+                label: Background
+                type: select
+                default: none
+                options:
+                  values:
+                    - value: none
+                      label: Page background (cream)
+                    - value: pink
+                      label: Soft pink
+                    - value: sage
+                      label: Soft green
+                    - value: sand
+                      label: Warm sand
+              - name: body
+                label: Text
+                type: rich-text
           - name: images
             label: Images
             type: object
             fields:
-              - name: collage
-                label: Intuitive collage
-                type: image
-                options:
-                  media: images
-              - name: self_exploration
-                label: Creative self-exploration
-                type: image
-                options:
-                  media: images
-              - name: yoga_art
-                label: Yoga & art
-                type: image
-                options:
-                  media: images
               - name: philosophy
                 label: Philosophy illustration
                 type: image

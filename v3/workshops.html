@@ -20,10 +20,39 @@ hero_content:
 
     Come on your own or with a friend. No experience needed, and sharing what you create is always
     optional. Tea and healthy snacks included.
+sections:
+  - heading: Intuitive Collage
+    eyebrow: Play with images, colours and textures
+    image: /v3/images/gallery/gallery-13.webp
+    style: image-right
+    background: none
+    body: >-
+      A playful way to explore through images, colours and textures, letting go of the need to do things
+      “right”. Let yourself be guided by what draws your attention, combine unexpected elements and see
+      what takes shape. No plan or particular outcome needed. A lovely way to ease into creativity,
+      especially if drawing or painting feels intimidating.
+  - heading: Creative Self-Exploration
+    eyebrow: Give shape to what is within
+    image: /v3/images/workshops/workshops-10.webp
+    style: image-left
+    background: pink
+    body: >-
+      With a theme as your starting point, use materials, shapes and colours to give expression to
+      thoughts and feelings that can be hard to put into words.
+
+
+      With moments of stillness and reflection, follow your curiosity and perhaps discover new
+      perspectives or insights along the way, without needing to explain or analyse everything.
+  - heading: Yoga & Art
+    eyebrow: Move, breathe, create
+    image: /v3/images/workshops/workshops-02.webp
+    style: image-right
+    background: none
+    body: >-
+      Bring together the calming practice of gentle yoga and the freedom of creative expression. By first
+      slowing down and tuning into your body and breath, you create space to listen inward and reveal your
+      inner landscape through colour, shape, and imagery.
 images:
-  collage: /v3/images/gallery/gallery-13.webp
-  self_exploration: /v3/images/workshops/workshops-10.webp
-  yoga_art: /v3/images/workshops/workshops-02.webp
   philosophy: /v3/images/flyer-inside.webp
   artwork_strip:
     - /v3/images/gallery/gallery-01.webp
@@ -44,37 +73,17 @@ images:
                     workshops →</a>
             </div>
         </section>
-        <section class="section wrap workshop-feature">
-            <div>
-                <p class="eyebrow">Play with images, colours and textures</p>
-                <h2>Intuitive Collage</h2>
-                <p>A playful way to explore through images, colours and textures, letting go of the need to do things
-                    “right”. Let yourself be guided by what draws your attention, combine unexpected elements and see
-                    what takes shape. No plan or particular outcome needed. A lovely way to ease into creativity,
-                    especially if drawing or painting feels intimidating.</p>
-            </div><img src="{{ page.images.collage }}" alt="Intuitive collage">
-        </section>
-        <section class="section tint-pink">
-            <div class="wrap workshop-feature reverse"><img src="{{ page.images.self_exploration }}" alt="Creative self-exploration" class="self-exploration-photo">
+        {%- for section in page.sections %}
+        <section class="section{% if section.background and section.background != 'none' %} tint-{{ section.background }}{% endif %}" id="{{ section.heading | slugify }}">
+            <div class="wrap workshop-feature{% if section.style == 'image-left' %} image-left{% endif %}">
                 <div>
-                    <p class="eyebrow">Give shape to what is within</p>
-                    <h2>Creative Self-Exploration</h2>
-                    <p>With a theme as your starting point, use materials, shapes and colours to give expression to
-                        thoughts and feelings that can be hard to put into words.</p>
-                    <p>With moments of stillness and reflection, follow your curiosity and perhaps discover new
-                        perspectives or insights along the way, without needing to explain or analyse everything.</p>
-                </div>
+                    <p class="eyebrow">{{ section.eyebrow | escape }}</p>
+                    <h2>{{ section.heading | escape }}</h2>
+                    {{ section.body | markdownify }}
+                </div><img src="{{ section.image }}" alt="{{ section.heading | escape }}" class="walk-photo">
             </div>
         </section>
-        <section class="section wrap workshop-feature" id="yoga-art">
-            <div>
-                <p class="eyebrow">Move, breathe, create</p>
-                <h2>Yoga &amp; Art</h2>
-                <p>Bring together the calming practice of gentle yoga and the freedom of creative expression. By first
-                    slowing down and tuning into your body and breath, you create space to listen inward and reveal your
-                    inner landscape through colour, shape, and imagery.</p>
-            </div><img src="{{ page.images.yoga_art }}" alt="Yoga and art workshop">
-        </section>
+        {%- endfor %}
         <section class="section tint-sage">
             <div class="wrap workshop-philosophy"><img src="{{ page.images.philosophy }}" alt="Exploring creativity at Soul Hug">
                 <div>
