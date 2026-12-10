@@ -149,9 +149,6 @@ content:
               - name: heading
                 label: Heading
                 type: string
-              - name: quote
-                label: Quote
-                type: string
               - name: image
                 label: Photo
                 type: image

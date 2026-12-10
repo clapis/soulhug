@@ -54,9 +54,11 @@ sections:
       inner landscape through colour, shape, and imagery.
 philosophy:
   heading: A space to explore, just as you are.
-  quote: Creativity isn't about talent. It's giving yourself permission to explore.
   image: /v3/images/flyer-inside.webp
   text: >-
+    Creativity isn't about talent. It's giving yourself permission to explore.
+
+
     You don't need to be good at art or know what you're doing. You just need a little curiosity and
     an open heart.
 
@@ -105,8 +107,7 @@ images:
             <div class="wrap workshop-philosophy"><img src="{{ page.philosophy.image }}" alt="{{ page.philosophy.heading | escape }}">
                 <div>
                     <h2>{{ page.philosophy.heading | escape }}</h2>
-                    <p class="serif-italic">{{ page.philosophy.quote | escape }}</p>
-                    {{ page.philosophy.text | markdownify }}
+                    {{ page.philosophy.text | markdownify | replace_first: "<p>", "<p class='serif-italic'>" }}
                     <a class="button" href="index.html#agenda">See upcoming sessions →</a>
                 </div>
             </div>
