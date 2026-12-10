@@ -147,27 +147,9 @@ async function renderEvents() {
 
 /* ---------- 6. Testimonials ---------- */
 
-function testimonialsTemplate(data) {
-  const cards = data
-    .map(
-      t => `<article class="quote-card"><blockquote>“${t.quote}”</blockquote><p class="byline"><strong>${t.name}</strong> · ${t.activity} · ${t.date}</p></article>`
-    )
-    .join('');
-
-  return `
-<div class="testimonial-track">${cards}</div>
-<div class="carousel-controls">
-  <button type="button" data-test-prev aria-label="Previous review">←</button>
-  <button type="button" data-test-next aria-label="Next review">→</button>
-</div>`;
-}
-
-async function renderTestimonials() {
+function setupTestimonials() {
   const el = $('#testimonials');
   if (!el) return;
-
-  const data = await loadJSON('testimonials.json');
-  el.innerHTML = testimonialsTemplate(data);
 
   const track = $('.testimonial-track', el);
   const step = () => {
@@ -343,7 +325,7 @@ function legacy() {
 
 setupMobileMenu();
 renderEvents();
-renderTestimonials();
+setupTestimonials();
 renderFaqs();
 setupGallery();
 setupForms();
