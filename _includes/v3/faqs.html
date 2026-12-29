@@ -1,4 +1,4 @@
-{%- assign faqs = site.data.v3.faqs.faqs -%}
+{%- assign faqs = site.data.v3.components.faqs.faqs -%}
 {%- if include.limit and include.limit != '' and include.limit > 0 %}{% assign faqs = faqs | slice: 0, include.limit %}{% endif -%}
 {%- for f in faqs %}
 <details class="faq-item"><summary>{{ f.question | escape }}</summary><p>{{ f.answer | escape }}</p></details>
