@@ -623,7 +623,7 @@ content:
                 label: Introduction
                 type: rich-text
               - name: body
-                label: Clauses (number the headings yourself, e.g. "1. Applicability")
+                label: Clauses
                 type: rich-text
           - name: body
             label: Page HTML
