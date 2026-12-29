@@ -607,9 +607,6 @@ content:
               - name: notice
                 label: Notice box (leave empty to hide)
                 type: rich-text
-              - name: jump_text
-                label: Text before the links to the sections
-                type: string
           - name: sections
             label: Sections
             type: object
@@ -622,28 +619,12 @@ content:
                 label: Heading
                 type: string
                 required: true
-              - name: id
-                label: Link anchor (used by links such as #privacy-policy)
-                type: string
-                required: true
               - name: intro
                 label: Introduction
                 type: rich-text
-              - name: items
-                label: Numbered clauses
-                type: object
-                list:
-                  collapsible:
-                    collapsed: true
-                    summary: '{heading}'
-                fields:
-                  - name: heading
-                    label: Heading (numbering is automatic)
-                    type: string
-                    required: true
-                  - name: text
-                    label: Text
-                    type: rich-text
+              - name: body
+                label: Clauses (number the headings yourself, e.g. "1. Applicability")
+                type: rich-text
           - name: body
             label: Page HTML
             type: code
