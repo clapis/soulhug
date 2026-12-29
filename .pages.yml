@@ -105,17 +105,11 @@ content:
                     type: image
                     options:
                       media: images
-                  - name: image_alt
-                    label: Photo description
-                    type: string
                   - name: link
-                    label: Link (page)
+                    label: Link (page, leave empty for no link)
                     type: string
                   - name: link_label
-                    label: Link text
-                    type: string
-                  - name: coming_label
-                    label: 'Label instead of link (e.g. "Coming soon")'
+                    label: Link text (shown as a plain label if there is no link)
                     type: string
           - name: founder
             label: Founder
@@ -132,9 +126,6 @@ content:
                 type: image
                 options:
                   media: images
-              - name: image_alt
-                label: Photo description
-                type: string
               - name: text
                 label: Text
                 type: text
@@ -154,6 +145,11 @@ content:
               - name: link_label
                 label: Link text
                 type: string
+          - name: body
+            label: Page HTML
+            type: code
+            options:
+              language: html
       - name: page-workshops
         label: Workshops
         type: file
