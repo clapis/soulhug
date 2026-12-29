@@ -1,4 +1,4 @@
-/* ---------- 1. Helpers & URL handling ---------- */
+/* ---------- Helpers & URL handling ---------- */
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => root.querySelectorAll(selector);
@@ -29,14 +29,14 @@ const path =
   addEventListener('scroll', update, { passive: true });
 }
 
-/* ---------- 2. Config ---------- */
+/* ---------- Config ---------- */
 
 const WEB3FORMS_URL = 'https://api.web3forms.com/submit';
 const WEB3FORMS_KEY = '498e8bbd-1539-4034-a5c7-d5e505b3b578';
 const CONTACT_EMAIL = 'hello@soulhug.nl';
 
 
-/* ---------- 3. Mobile menu (header + footer markup lives in _includes/v3) ---------- */
+/* ---------- Mobile menu (header + footer markup lives in _includes/v3) ---------- */
 
 function setupMobileMenu() {
   const toggle = $('.menu-toggle');
@@ -63,7 +63,7 @@ function setupMobileMenu() {
   window.addEventListener('popstate', close);
 }
 
-/* ---------- 4. Data loading ---------- */
+/* ---------- Data loading ---------- */
 
 async function loadJSON(name) {
   const res = await fetch(BASE + 'content/' + name);
@@ -71,7 +71,7 @@ async function loadJSON(name) {
   return res.json();
 }
 
-/* ---------- 5. Events ---------- */
+/* ---------- Events ---------- */
 
 const formatEventDate = (date) => new Date(date + 'T12:00:00').toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
 
@@ -145,7 +145,7 @@ async function renderEvents() {
   render();
 }
 
-/* ---------- 6. Testimonials ---------- */
+/* ---------- Testimonials ---------- */
 
 function setupTestimonials() {
   const el = $('#testimonials');
@@ -171,24 +171,7 @@ function setupTestimonials() {
   $('[data-test-prev]', el).onclick = () => scroll(-step());
 }
 
-/* ---------- 7. FAQs ---------- */
-
-async function renderFaqs() {
-  const home = $('#home-faqs');
-  const all = $('#all-faqs');
-  if (!home && !all) return;
-
-  const { faqs: data } = await loadJSON('faqs.json');
-  const html = items =>
-    items
-      .map(f => `<details class="faq-item"><summary>${f.question}</summary><p>${f.answer}</p></details>`)
-      .join('');
-
-  if (home) home.innerHTML = html(data.slice(0, 3));
-  if (all) all.innerHTML = html(data);
-}
-
-/* ---------- 8. Gallery & lightbox ---------- */
+/* ---------- Gallery & lightbox ---------- */
 
 function createLightbox() {
   const box = document.createElement('div');
@@ -239,7 +222,7 @@ function setupGallery() {
   });
 }
 
-/* ---------- 9. Forms ---------- */
+/* ---------- Forms ---------- */
 
 function setupContactForms() {
   $$('[data-web3form]').forEach(form =>
@@ -312,7 +295,7 @@ function setupForms() {
   setupNewsletterForms();
 }
 
-/* ---------- 10. Site-wide fixes ---------- */
+/* ---------- Site-wide fixes ---------- */
 
 // Redirect old embed anchor to the agenda section
 function legacy() {
@@ -321,12 +304,11 @@ function legacy() {
   }
 }
 
-/* ---------- 11. Init ---------- */
+/* ---------- Init ---------- */
 
 setupMobileMenu();
 renderEvents();
 setupTestimonials();
-renderFaqs();
 setupGallery();
 setupForms();
 legacy();

@@ -180,6 +180,11 @@ content:
               - name: heading
                 label: Heading
                 type: string
+              - name: limit
+                label: Number of questions to show (empty = all)
+                type: number
+                options:
+                  min: 1
               - name: link_label
                 label: Link text
                 type: string
@@ -707,8 +712,8 @@ content:
   - name: faqs
     label: FAQs
     type: file
-    path: v3/content/faqs.json
-    format: json
+    path: _data/v3/faqs.yml
+    format: yaml
     fields:
       - name: faqs
         label: FAQs
