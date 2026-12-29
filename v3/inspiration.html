@@ -1,6 +1,12 @@
 ---
 title: "A glimpse into Soul Hug — Inspiration"
 description: "A collection of creative explorations, shared moments and time in nature."
+hero_content:
+  eyebrow: Little moments, colours and connections
+  heading: A glimpse into Soul Hug
+  text: >-
+    A collection of creative explorations, shared moments and time in nature. Just space to connect,
+    experiment, express and discover.
 images:
   gallery:
     - /v3/images/gallery/gallery-01.webp
@@ -55,10 +61,9 @@ images:
 ---
     <main>
         <section class="page-hero wrap">
-            <p class="eyebrow">Little moments, colours and connections</p>
-            <h1>A glimpse into Soul Hug</h1>
-            <p class="lead narrow">A collection of creative explorations, shared moments and time in nature. Just space
-                to connect, experiment, express and discover.</p>
+            <p class="eyebrow">{{ page.hero_content.eyebrow | escape }}</p>
+            <h1>{{ page.hero_content.heading | escape }}</h1>
+            <p class="lead narrow">{{ page.hero_content.text | escape }}</p>
         </section>
         <section class="section wrap">
             <div id="gallery" class="gallery-grid">

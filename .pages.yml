@@ -191,6 +191,7 @@ content:
           - name: body
             label: Page HTML
             type: code
+            hidden: true
             options:
               language: html
       - name: page-workshops
@@ -309,6 +310,7 @@ content:
           - name: body
             label: Page HTML
             type: code
+            hidden: true
             options:
               language: html
       - name: page-yoga
@@ -546,6 +548,19 @@ content:
             label: Description
             type: text
             hidden: true
+          - name: hero_content
+            label: Intro
+            type: object
+            fields:
+              - name: eyebrow
+                label: Small heading
+                type: string
+              - name: heading
+                label: Heading
+                type: string
+              - name: text
+                label: Text
+                type: text
           - name: images
             label: Images
             type: object
@@ -559,6 +574,7 @@ content:
           - name: body
             label: Page HTML
             type: code
+            hidden: true
             options:
               language: html
       - name: page-terms-privacy
@@ -578,6 +594,7 @@ content:
           - name: body
             label: Page HTML
             type: code
+            hidden: true
             options:
               language: html
 
