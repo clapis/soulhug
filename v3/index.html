@@ -1,32 +1,100 @@
 ---
 title: "Soul Hug — Slow down. Breathe. Create."
 description: "Creative workshops, yoga and mindful experiences in nature. Slow down, explore and reconnect with yourself in Utrecht."
-images:
-  hero: /v3/images/home/home-01.webp
-  workshops_card: /v3/images/workshops/workshops-10.webp
-  yoga_card: /v3/images/yoga/yoga-01.webp
-  nature_card: /v3/images/nature/nature-01.webp
-  retreats_card: /v3/images/flyer-outside.webp
-  founder: /v3/images/about/about-01.webp
+hero:
+  heading: |-
+    Slow down.
+    Breathe.
+    Create.
+  tagline: Come home to yourself.
+  text: >-
+    Creative workshops, yoga and mindful experiences in nature — welcoming you to slow down, explore and
+    reconnect with yourself. No artistic experience needed. No expectations. Just space to be curious, and
+    discover what feels alive in you.
+  button_label: Find your moment
+  image: /v3/images/home/home-01.webp
+agenda:
+  eyebrow: A little space to explore
+  heading: Upcoming sessions
+benefits:
+  eyebrow: A little space to reconnect
+  heading: Make room for yourself.
+  intro: "Maybe you're longing to:"
+  items:
+    - Feel more present and connected to yourself
+    - Make room for curiosity, creativity and play
+    - Listen to your own needs and intuition
+    - Step out of your daily routine and slow down
+    - Rediscover what brings you joy and makes you feel alive
+  note: >-
+    You don't need to be going through a difficult period or looking for a big transformation. Sometimes
+    it's simply about making space for yourself.
+explore:
+  eyebrow: Four ways to explore
+  heading: Find what feels right for you
+  cards:
+    - title: Creative Workshops
+      text: >-
+        Be guided into intuitive art-making and safely explore your inner world through colour, shape and
+        imagery. No art skills or experience needed — just a curious heart.
+      image: /v3/images/workshops/workshops-10.webp
+      image_alt: Creative workshop
+      link: workshops.html
+      link_label: Explore workshops →
+    - title: Weekly Yoga
+      text: >-
+        Move slow, breathe, find your edge with awareness and meet yourself with gentleness, in a
+        supportive atmosphere. All levels.
+      image: /v3/images/yoga/yoga-01.webp
+      image_alt: Yoga class
+      link: yoga.html
+      link_label: Explore yoga →
+    - title: Nature & Community
+      text: >-
+        Enjoy a mindful moment outdoors, feel the breeze on your cheeks, and maybe connect with
+        like-minded souls. Come as you are. Walks are free or donation-based.
+      image: /v3/images/nature/nature-01.webp
+      image_alt: Nature and community gathering
+      link: nature-community.html
+      link_label: Explore nature & community →
+    - title: Retreats
+      text: >-
+        Reconnect with your inner spark and find belonging in a safe, nurturing space that fosters
+        authenticity and kindness.
+      image: /v3/images/flyer-outside.webp
+      image_alt: Soul Hug retreat
+      coming_label: A future Soul Hug offering
+founder:
+  eyebrow: A warm welcome
+  heading: Hello, I’m Valérie.
+  image: /v3/images/about/about-01.webp
+  image_alt: Valérie Rossi, founder of Soul Hug
+  text: >-
+    I created Soul Hug to share my love of creative expression and offer a space to pause, explore and
+    reconnect with yourself. My intention isn’t to tell you what to discover, but to gently guide you as you
+    find your own way. I'm also a certified yoga teacher, and love creating spaces where mindfulness can
+    find its way in.
+  link_label: Meet me →
+faq:
+  eyebrow: Your first visit
+  heading: A few things to know
+  link_label: More questions →
 ---
     <main>
         <section class="hero wrap">
             <div class="hero-copy">
-                <h1>Slow down.<br>Breathe.<br>Create.</h1>
-                <p class="script">Come home to yourself.</p>
-                <p class="lead">Creative workshops, yoga and mindful experiences in nature — welcoming you to slow down,
-                    explore and reconnect with yourself. No artistic experience needed. No expectations. Just space to
-                    be curious, and discover what feels alive in you.</p><a class="button" href="#agenda">Find your
-                    moment <span>→</span></a>
+                <h1>{{ page.hero.heading | escape | newline_to_br }}</h1>
+                <p class="script">{{ page.hero.tagline | escape }}</p>
+                <p class="lead">{{ page.hero.text | escape }}</p><a class="button" href="#agenda">{{ page.hero.button_label | escape }} <span>→</span></a>
             </div>
-            <div class="hero-image"><img src="{{ page.images.hero }}" alt="A creative moment at Soul Hug"></div>
+            <div class="hero-image"><img src="{{ page.hero.image }}" alt="A creative moment at Soul Hug"></div>
         </section>
         <section class="agenda-section section" id="agenda">
             <div class="wrap">
                 <div class="section-heading">
                     <div>
-                        <p class="eyebrow">A little space to explore</p>
-                        <h2>Upcoming sessions</h2>
+                        <p class="eyebrow">{{ page.agenda.eyebrow | escape }}</p>
+                        <h2>{{ page.agenda.heading | escape }}</h2>
                     </div>
                     <div class="tabs" role="tablist" aria-label="Sessions"><button class="tab active"
                             data-event-tab="upcoming" aria-selected="true">Upcoming</button><button class="tab"
@@ -37,65 +105,49 @@ images:
         </section>
         <section class="benefits section wrap">
             <div class="section-intro">
-                <p class="eyebrow">A little space to reconnect</p>
-                <h2>Make room for yourself.</h2>
-                <p class="lead">Maybe you're longing to:</p>
+                <p class="eyebrow">{{ page.benefits.eyebrow | escape }}</p>
+                <h2>{{ page.benefits.heading | escape }}</h2>
+                <p class="lead">{{ page.benefits.intro | escape }}</p>
             </div>
             <div class="benefit-list">
-                <p>Feel more present and connected to yourself</p>
-                <p>Make room for curiosity, creativity and play</p>
-                <p>Listen to your own needs and intuition</p>
-                <p>Step out of your daily routine and slow down</p>
-                <p>Rediscover what brings you joy and makes you feel alive</p>
+                {%- for item in page.benefits.items %}
+                <p>{{ item | escape }}</p>
+                {%- endfor %}
             </div>
-            <p class="soft-note">You don't need to be going through a difficult period or looking for a big
-                transformation. Sometimes it's simply about making space for yourself.</p>
+            <p class="soft-note">{{ page.benefits.note | escape }}</p>
         </section>
         <section class="section wrap" id="explore">
             <div class="center-heading">
-                <p class="eyebrow">Four ways to explore</p>
-                <h2>Find what feels right for you</h2>
+                <p class="eyebrow">{{ page.explore.eyebrow | escape }}</p>
+                <h2>{{ page.explore.heading | escape }}</h2>
             </div>
-            <div class="activity-grid"><a class="activity-card" href="workshops.html"><img src="{{ page.images.workshops_card }}" alt="Creative workshop">
+            <div class="activity-grid">
+                {%- for card in page.explore.cards %}
+                {%- if card.coming_label %}
+                <div class="activity-card coming-card"><img src="{{ card.image }}" alt="{{ card.image_alt | escape }}">
                     <div>
-                        <h3>Creative Workshops</h3>
-                        <p>Be guided into intuitive art-making and safely explore your inner world through colour, shape
-                            and imagery. No art skills or experience needed — just a curious heart.</p><span
-                            class="text-link">Explore workshops →</span>
-                    </div>
-                </a><a class="activity-card" href="yoga.html"><img src="{{ page.images.yoga_card }}" alt="Yoga class">
-                    <div>
-                        <h3>Weekly Yoga</h3>
-                        <p>Move slow, breathe, find your edge with awareness and meet yourself with gentleness, in a
-                            supportive atmosphere. All levels.</p><span class="text-link">Explore yoga →</span>
-                    </div>
-                </a><a class="activity-card" href="nature-community.html"><img src="{{ page.images.nature_card }}" alt="Nature and community gathering">
-                    <div>
-                        <h3>Nature &amp; Community</h3>
-                        <p>Enjoy a mindful moment outdoors, feel the breeze on your cheeks, and maybe connect with
-                            like-minded souls. Come as you are. Walks are free or donation-based.</p><span
-                            class="text-link">Explore nature &amp; community →</span>
-                    </div>
-                </a>
-                <div class="activity-card coming-card"><img src="{{ page.images.retreats_card }}" alt="Soul Hug retreat">
-                    <div>
-                        <h3>Retreats</h3>
-                        <p>Reconnect with your inner spark and find belonging in a safe, nurturing space that fosters
-                            authenticity and kindness.</p><span class="coming-label">A future Soul Hug offering</span>
+                        <h3>{{ card.title | escape }}</h3>
+                        <p>{{ card.text | escape }}</p><span class="coming-label">{{ card.coming_label | escape }}</span>
                     </div>
                 </div>
+                {%- else %}
+                <a class="activity-card" href="{{ card.link }}"><img src="{{ card.image }}" alt="{{ card.image_alt | escape }}">
+                    <div>
+                        <h3>{{ card.title | escape }}</h3>
+                        <p>{{ card.text | escape }}</p><span class="text-link">{{ card.link_label | escape }}</span>
+                    </div>
+                </a>
+                {%- endif %}
+                {%- endfor %}
             </div>
         </section>
         <section class="founder-section section">
-            <div class="wrap founder"><img src="{{ page.images.founder }}" alt="Valérie Rossi, founder of Soul Hug">
+            <div class="wrap founder"><img src="{{ page.founder.image }}" alt="{{ page.founder.image_alt | escape }}">
                 <div>
-                    <p class="eyebrow">A warm welcome</p>
-                    <h2>Hello, I’m Valérie.</h2>
-                    <p class="lead">I created Soul Hug to share my love of creative expression and offer a space to
-                        pause, explore and reconnect with yourself. My intention isn’t to tell you what to discover, but
-                        to gently guide you as you find your own way. I'm also a certified yoga teacher, and love
-                        creating spaces where mindfulness can find its way in.</p><a class="text-link"
-                        href="about.html">Meet me →</a>
+                    <p class="eyebrow">{{ page.founder.eyebrow | escape }}</p>
+                    <h2>{{ page.founder.heading | escape }}</h2>
+                    <p class="lead">{{ page.founder.text | escape }}</p><a class="text-link"
+                        href="about.html">{{ page.founder.link_label | escape }}</a>
                 </div>
             </div>
         </section>
@@ -106,10 +158,10 @@ images:
         </section>
         <section class="section wrap faq-preview">
             <div>
-                <p class="eyebrow">Your first visit</p>
-                <h2>A few things to know</h2>
+                <p class="eyebrow">{{ page.faq.eyebrow | escape }}</p>
+                <h2>{{ page.faq.heading | escape }}</h2>
             </div>
-            <div id="home-faqs"></div><a class="text-link" href="workshops.html#faq">More questions →</a>
+            <div id="home-faqs"></div><a class="text-link" href="workshops.html#faq">{{ page.faq.link_label | escape }}</a>
         </section>
         <section class="section contact-section">
             <div class="wrap">

@@ -24,45 +24,136 @@ content:
             label: Description
             type: text
             hidden: true
-          - name: images
-            label: Images
+          - name: hero
+            label: Hero
             type: object
             fields:
-              - name: hero
-                label: Hero
+              - name: heading
+                label: Heading (one line each)
+                type: text
+              - name: tagline
+                label: Handwritten line
+                type: string
+              - name: text
+                label: Text
+                type: text
+              - name: button_label
+                label: Button label
+                type: string
+              - name: image
+                label: Photo
                 type: image
                 options:
                   media: images
-              - name: workshops_card
-                label: Workshops card
+          - name: agenda
+            label: Upcoming sessions
+            type: object
+            fields:
+              - name: eyebrow
+                label: Small heading
+                type: string
+              - name: heading
+                label: Heading
+                type: string
+          - name: benefits
+            label: Make room for yourself
+            type: object
+            fields:
+              - name: eyebrow
+                label: Small heading
+                type: string
+              - name: heading
+                label: Heading
+                type: string
+              - name: intro
+                label: Intro line
+                type: string
+              - name: items
+                label: Longings
+                type: string
+                list: true
+              - name: note
+                label: Closing note
+                type: text
+          - name: explore
+            label: Ways to explore
+            type: object
+            fields:
+              - name: eyebrow
+                label: Small heading
+                type: string
+              - name: heading
+                label: Heading
+                type: string
+              - name: cards
+                label: Cards
+                type: object
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: '{title}'
+                fields:
+                  - name: title
+                    label: Title
+                    type: string
+                    required: true
+                  - name: text
+                    label: Text
+                    type: text
+                  - name: image
+                    label: Photo
+                    type: image
+                    options:
+                      media: images
+                  - name: image_alt
+                    label: Photo description
+                    type: string
+                  - name: link
+                    label: Link (page)
+                    type: string
+                  - name: link_label
+                    label: Link text
+                    type: string
+                  - name: coming_label
+                    label: 'Label instead of link (e.g. "Coming soon")'
+                    type: string
+          - name: founder
+            label: Founder
+            type: object
+            fields:
+              - name: eyebrow
+                label: Small heading
+                type: string
+              - name: heading
+                label: Heading
+                type: string
+              - name: image
+                label: Photo
                 type: image
                 options:
                   media: images
-              - name: yoga_card
-                label: Yoga card
-                type: image
-                options:
-                  media: images
-              - name: nature_card
-                label: Nature & community card
-                type: image
-                options:
-                  media: images
-              - name: retreats_card
-                label: Retreats card
-                type: image
-                options:
-                  media: images
-              - name: founder
-                label: Founder photo
-                type: image
-                options:
-                  media: images
-          - name: body
-            label: Page HTML
-            type: code
-            options:
-              language: html
+              - name: image_alt
+                label: Photo description
+                type: string
+              - name: text
+                label: Text
+                type: text
+              - name: link_label
+                label: Link text
+                type: string
+          - name: faq
+            label: FAQ preview
+            type: object
+            fields:
+              - name: eyebrow
+                label: Small heading
+                type: string
+              - name: heading
+                label: Heading
+                type: string
+              - name: link_label
+                label: Link text
+                type: string
       - name: page-workshops
         label: Workshops
         type: file
